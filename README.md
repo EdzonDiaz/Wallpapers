@@ -44,14 +44,10 @@ Al hacer `push` a `main`, **GitHub Actions** ejecuta `.github/scripts/sync_wallp
    - Convierte las capas a `Depth/Mi_Fondo_bg.jpg` y `Depth/Mi_Fondo_fg.webp`, elimina los originales pesados e inyecta `backgroundUrl` y `foregroundUrl` en `Walls.json`.
 
 ### 3. **Live Wallpaper** (video en bucle)
-El archivo en `Live/` debe tener el mismo nombre base que su wallpaper raíz (`Mi_Fondo.jpg`):
-
-- **Video recién salido de Google Flow (necesita bucle continuo):**
-  - Súbelo como **`Live/Mi_Fondo_raw.mp4`** (o `.mov`/`.webm`).
-  - El script genera un bucle continuo *boomerang* sin duplicar los fotogramas de vuelta (`trim=start_frame=1:end_frame=N-1`), elimina el audio (`-an`), aplica `+faststart`, guarda **`Live/Mi_Fondo.mp4`**, borra el `_raw` y agrega `liveUrl` en `Walls.json`.
-- **Video que ya viene en bucle listo:**
-  - Súbelo directamente como **`Live/Mi_Fondo.mp4`** (sin `_raw`).
-  - El script **nunca** vuelve a generar bucle; solo elimina la pista de audio sin recomprimir (`-c:v copy -an -movflags +faststart`) si existiera y agrega `liveUrl` en `Walls.json`.
+1. Sube el video tal como sale de Google Flow a `Live/` con el **mismo nombre base** que su wallpaper raíz (ej. `Eclipse_Deer.jpg` → **`Live/Eclipse_Deer.mp4`**).
+2. Haz `push`.
+   - El script genera automáticamente el bucle continuo *boomerang* sin duplicar los fotogramas de vuelta (`trim=start_frame=1:end_frame=N-1`), elimina el audio (`-an`), aplica `+faststart` y guarda la marca interna `vectra_loop_v1` en los metadatos del MP4 para **nunca volver a procesarlo** en futuros commits.
+   - Agrega automáticamente `liveUrl` en `Walls.json`.
 
 ---
 

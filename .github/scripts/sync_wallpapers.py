@@ -31,6 +31,7 @@ PREVIEW_WEBP_QUALITY = 80
 DEPTH_BG_JPEG_QUALITY = 92
 DEPTH_FG_WEBP_QUALITY = 90
 ROOT_COMPOSED_JPEG_QUALITY = 95
+LIVE_LOOP_MARKER = "vectra_loop_v1"
 
 
 def natural_sort_key(text: str) -> list[int | str]:
@@ -328,8 +329,31 @@ def optimize_live_video(src: Path, dst: Path) -> bool:
     return True
 
 
+def is_already_boomerang_loop(video_path: Path) -> bool:
+    """Detecta la etiqueta de metadatos `vectra_loop_v1` para no volver a procesar un video ya loopeado."""
+    ffprobe_bin = shutil.which("ffprobe")
+    if not ffprobe_bin:
+        return False
+    probe = subprocess.run(
+        [
+            ffprobe_bin,
+            "-v",
+            "error",
+            "-show_entries",
+            "format_tags=comment",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return LIVE_LOOP_MARKER in probe.stdout
+
+
 def build_boomerang_loop(src: Path, dst: Path) -> None:
-    """Crea un bucle continuo ping-pong sin duplicar los fotogramas de vuelta y sin audio."""
+    """Crea un bucle continuo ping-pong sin duplicar los fotogramas de vuelta, sin audio y marcado con `vectra_loop_v1`."""
     ffmpeg_bin = shutil.which("ffmpeg")
     ffprobe_bin = shutil.which("ffprobe")
     if not ffmpeg_bin or not ffprobe_bin:
@@ -381,6 +405,8 @@ def build_boomerang_loop(src: Path, dst: Path) -> None:
         "slow",
         "-movflags",
         "+faststart",
+        "-metadata",
+        f"comment={LIVE_LOOP_MARKER}",
         str(tmp_dst),
     ]
     subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -392,8 +418,9 @@ def build_boomerang_loop(src: Path, dst: Path) -> None:
 def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> tuple[dict[str, str], int]:
     """
     Escanea `Live/` para asociar `<Stem>.mp4` con su wallpaper raíz:
-    - `<Stem>_raw.mp4` (o `.mov`/`.webm`) → genera bucle continuo boomerang a `<Stem>.mp4` y borra el `_raw`.
-    - `<Stem>.mp4` → solo quita audio innecesario sin recomprimir (nunca re-procesa el bucle).
+    - Cualquier video nuevo (sin marca `vectra_loop_v1`) se convierte automáticamente una sola vez
+      en bucle continuo boomerang sin audio y queda marcado para nunca re-procesarse.
+    - También acepta `<Stem>_raw.*` por compatibilidad.
     """
     if not live_dir.exists() or not live_dir.is_dir():
         return {}, 0
@@ -407,26 +434,19 @@ def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> tuple[dict[str, s
             continue
 
         clean_stem = re.sub(r"\s+", "_", item.stem).strip("_")
-        raw_match = re.match(r"^(.+)_raw$", clean_stem, flags=re.IGNORECASE)
-        if raw_match:
-            base_stem = raw_match.group(1)
-            if base_stem not in valid_stems:
-                continue
-            target = live_dir / f"{base_stem}.mp4"
-            build_boomerang_loop(item, target)
-            optimized += 1
-            if target.is_file():
-                videos[base_stem] = target.name
+        base_stem = re.sub(r"_raw$", "", clean_stem, flags=re.IGNORECASE)
+        if base_stem not in valid_stems:
             continue
 
-        if clean_stem not in valid_stems:
+        target = live_dir / f"{base_stem}.mp4"
+        if item == target and is_already_boomerang_loop(item):
+            videos[base_stem] = target.name
             continue
 
-        target = live_dir / f"{clean_stem}.mp4"
-        if optimize_live_video(item, target):
-            optimized += 1
+        build_boomerang_loop(item, target)
+        optimized += 1
         if target.is_file():
-            videos[clean_stem] = target.name
+            videos[base_stem] = target.name
     return videos, optimized
 
 
