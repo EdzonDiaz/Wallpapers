@@ -328,8 +328,73 @@ def optimize_live_video(src: Path, dst: Path) -> bool:
     return True
 
 
+def build_boomerang_loop(src: Path, dst: Path) -> None:
+    """Crea un bucle continuo ping-pong sin duplicar los fotogramas de vuelta y sin audio."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    ffprobe_bin = shutil.which("ffprobe")
+    if not ffmpeg_bin or not ffprobe_bin:
+        raise RuntimeError("Both 'ffmpeg' and 'ffprobe' are required to build boomerang Live loops.")
+
+    probe = subprocess.run(
+        [
+            ffprobe_bin,
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-count_packets",
+            "-show_entries",
+            "stream=nb_read_packets",
+            "-of",
+            "csv=p=0",
+            str(src),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    nb_frames = int(probe.stdout.strip().splitlines()[0])
+    if nb_frames < 4:
+        raise RuntimeError(f"Video {src.name} has too few frames ({nb_frames}) for boomerang loop.")
+
+    end_frame = nb_frames - 1
+    tmp_dst = dst.with_name(f".{dst.stem}_loop.mp4")
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        str(src),
+        "-filter_complex",
+        f"[0:v]split[fwd][rev_in];[rev_in]reverse,trim=start_frame=1:end_frame={end_frame},setpts=PTS-STARTPTS[rev];[fwd][rev]concat=n=2:v=1:a=0[v]",
+        "-map",
+        "[v]",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "20",
+        "-preset",
+        "slow",
+        "-movflags",
+        "+faststart",
+        str(tmp_dst),
+    ]
+    subprocess.run(cmd, capture_output=True, text=True, check=True)
+    tmp_dst.replace(dst)
+    if src != dst and src.exists():
+        src.unlink()
+
+
 def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> tuple[dict[str, str], int]:
-    """Escanea `Live/` para asociar `<Stem>.mp4` con su wallpaper raíz y quitar audio innecesario."""
+    """
+    Escanea `Live/` para asociar `<Stem>.mp4` con su wallpaper raíz:
+    - `<Stem>_raw.mp4` (o `.mov`/`.webm`) → genera bucle continuo boomerang a `<Stem>.mp4` y borra el `_raw`.
+    - `<Stem>.mp4` → solo quita audio innecesario sin recomprimir (nunca re-procesa el bucle).
+    """
     if not live_dir.exists() or not live_dir.is_dir():
         return {}, 0
 
@@ -342,6 +407,18 @@ def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> tuple[dict[str, s
             continue
 
         clean_stem = re.sub(r"\s+", "_", item.stem).strip("_")
+        raw_match = re.match(r"^(.+)_raw$", clean_stem, flags=re.IGNORECASE)
+        if raw_match:
+            base_stem = raw_match.group(1)
+            if base_stem not in valid_stems:
+                continue
+            target = live_dir / f"{base_stem}.mp4"
+            build_boomerang_loop(item, target)
+            optimized += 1
+            if target.is_file():
+                videos[base_stem] = target.name
+            continue
+
         if clean_stem not in valid_stems:
             continue
 
