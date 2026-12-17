@@ -22,9 +22,12 @@ except ImportError:
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 PREVIEW_DIR_NAME = "Preview"
+DEPTH_DIR_NAME = "Depth"
 JSON_FILE_NAME = "Walls.json"
 PREVIEW_MAX_WIDTH = 600
 PREVIEW_WEBP_QUALITY = 80
+DEPTH_BG_JPEG_QUALITY = 92
+DEPTH_FG_WEBP_QUALITY = 90
 
 
 def natural_sort_key(text: str) -> list[int | str]:
@@ -106,6 +109,116 @@ def generate_preview(src: Path, dst: Path) -> None:
         generate_preview_ffmpeg(src, dst)
 
 
+def convert_depth_background(src: Path, dst: Path) -> None:
+    if HAS_PILLOW:
+        with Image.open(src) as img:
+            img = ImageOps.exif_transpose(img)
+            if img.mode != "RGB":
+                img = img.convert("RGB")
+            img.save(dst, format="JPEG", quality=DEPTH_BG_JPEG_QUALITY, optimize=True, progressive=True)
+    else:
+        ffmpeg_bin = shutil.which("ffmpeg")
+        if not ffmpeg_bin:
+            raise RuntimeError("Neither Pillow nor 'ffmpeg' is available to convert Depth background.")
+        subprocess.run(
+            [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(src), "-q:v", "2", str(dst)],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+
+
+def convert_depth_foreground(src: Path, dst: Path) -> None:
+    if HAS_PILLOW:
+        with Image.open(src) as img:
+            img = ImageOps.exif_transpose(img)
+            if img.mode != "RGBA":
+                img = img.convert("RGBA")
+            img.save(dst, format="WEBP", quality=DEPTH_FG_WEBP_QUALITY, method=6)
+        return
+
+    cwebp_bin = shutil.which("cwebp")
+    if cwebp_bin:
+        subprocess.run(
+            [cwebp_bin, "-quiet", "-q", str(DEPTH_FG_WEBP_QUALITY), "-m", "6", str(src), "-o", str(dst)],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return
+
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if ffmpeg_bin:
+        subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-loglevel",
+                "error",
+                "-i",
+                str(src),
+                "-c:v",
+                "libwebp",
+                "-quality",
+                str(DEPTH_FG_WEBP_QUALITY),
+                str(dst),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return
+
+    raise RuntimeError("Install Pillow (`pip install pillow`) or `cwebp` to convert Depth foregrounds to WebP.")
+
+
+def sync_depth_layers(depth_dir: Path, valid_stems: set[str]) -> tuple[dict[str, tuple[str, str]], int]:
+    """
+    Normaliza pares de capas en `Depth/` a `<Stem>_bg.jpg` + `<Stem>_fg.webp`.
+    Acepta tanto nombres finales (`_bg.*`, `_fg.*`) como salidas directas (`_1.*`, `_2.*`).
+    """
+    if not depth_dir.exists() or not depth_dir.is_dir():
+        return {}, 0
+
+    converted = 0
+    for item in sorted(depth_dir.iterdir(), key=lambda p: p.name):
+        if not item.is_file() or item.name.startswith("."):
+            continue
+        if item.suffix.lower() not in IMAGE_EXTENSIONS:
+            continue
+
+        stem = re.sub(r"\s+", "_", item.stem).strip("_")
+        bg_match = re.match(r"^(.+)_(?:bg|1)$", stem, flags=re.IGNORECASE)
+        fg_match = re.match(r"^(.+)_(?:fg|2)$", stem, flags=re.IGNORECASE)
+
+        if bg_match:
+            base_stem = bg_match.group(1)
+            if base_stem not in valid_stems:
+                continue
+            target = depth_dir / f"{base_stem}_bg.jpg"
+            if item != target:
+                convert_depth_background(item, target)
+                item.unlink()
+                converted += 1
+        elif fg_match:
+            base_stem = fg_match.group(1)
+            if base_stem not in valid_stems:
+                continue
+            target = depth_dir / f"{base_stem}_fg.webp"
+            if item != target:
+                convert_depth_foreground(item, target)
+                item.unlink()
+                converted += 1
+
+    pairs: dict[str, tuple[str, str]] = {}
+    for base_stem in valid_stems:
+        bg_file = depth_dir / f"{base_stem}_bg.jpg"
+        fg_file = depth_dir / f"{base_stem}_fg.webp"
+        if bg_file.is_file() and fg_file.is_file():
+            pairs[base_stem] = (bg_file.name, fg_file.name)
+    return pairs, converted
+
+
 def load_existing_entries(json_path: Path) -> list[dict]:
     if not json_path.exists():
         return []
@@ -151,6 +264,10 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
             item.unlink()
             removed_previews += 1
 
+    # 2.5 Sync optional 2-layer Depth assets in Depth/
+    valid_stems = {w.stem for w in wallpapers}
+    depth_pairs, converted_depth = sync_depth_layers(repo_root / DEPTH_DIR_NAME, valid_stems)
+
     # 3. Rebuild Walls.json preserving existing order & custom metadata
     base_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}"
     existing_entries = load_existing_entries(json_path)
@@ -184,9 +301,16 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
             result["collections"] = previous["collections"]
         result["url"] = f"{base_url}/{quote(filename)}"
         result["thumbnail"] = f"{base_url}/{PREVIEW_DIR_NAME}/{quote(p_name)}"
+        depth_pair = depth_pairs.get(wall.stem)
+        if depth_pair:
+            bg_name, fg_name = depth_pair
+            result["backgroundUrl"] = f"{base_url}/{DEPTH_DIR_NAME}/{quote(bg_name)}"
+            result["foregroundUrl"] = f"{base_url}/{DEPTH_DIR_NAME}/{quote(fg_name)}"
         result["downloadable"] = previous.get("downloadable", True) if previous else True
         if previous:
             for key, value in previous.items():
+                if key in ("backgroundUrl", "foregroundUrl"):
+                    continue
                 if key not in result:
                     result[key] = value
         return result
@@ -202,7 +326,8 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
     print(
         f"Synced {len(final_entries)} wallpapers "
         f"(new: {len(new_wallpapers)}, renamed: {renamed_count}, "
-        f"previews generated: {created_previews}, orphaned previews removed: {removed_previews})."
+        f"previews generated: {created_previews}, orphaned previews removed: {removed_previews}, "
+        f"depth pairs: {len(depth_pairs)}, depth assets converted: {converted_depth})."
     )
 
 
