@@ -28,6 +28,7 @@ PREVIEW_MAX_WIDTH = 600
 PREVIEW_WEBP_QUALITY = 80
 DEPTH_BG_JPEG_QUALITY = 92
 DEPTH_FG_WEBP_QUALITY = 90
+ROOT_COMPOSED_JPEG_QUALITY = 95
 
 
 def natural_sort_key(text: str) -> list[int | str]:
@@ -115,7 +116,14 @@ def convert_depth_background(src: Path, dst: Path) -> None:
             img = ImageOps.exif_transpose(img)
             if img.mode != "RGB":
                 img = img.convert("RGB")
-            img.save(dst, format="JPEG", quality=DEPTH_BG_JPEG_QUALITY, optimize=True, progressive=True)
+            img.save(
+                dst,
+                format="JPEG",
+                quality=DEPTH_BG_JPEG_QUALITY,
+                subsampling=0,
+                optimize=True,
+                progressive=True,
+            )
     else:
         ffmpeg_bin = shutil.which("ffmpeg")
         if not ffmpeg_bin:
@@ -180,7 +188,14 @@ def compose_root_wallpaper(bg_path: Path, fg_path: Path, dst_path: Path) -> None
             if fg.size != bg.size:
                 fg = fg.resize(bg.size, Image.Resampling.LANCZOS)
             composed = Image.alpha_composite(bg, fg).convert("RGB")
-            composed.save(dst_path, format="JPEG", quality=DEPTH_BG_JPEG_QUALITY, optimize=True, progressive=True)
+            composed.save(
+                dst_path,
+                format="JPEG",
+                quality=ROOT_COMPOSED_JPEG_QUALITY,
+                subsampling=0,
+                optimize=True,
+                progressive=True,
+            )
         return
 
     ffmpeg_bin = shutil.which("ffmpeg")
@@ -214,13 +229,14 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
     """
     Normaliza pares de capas en `Depth/` a `<Stem>_bg.jpg` + `<Stem>_fg.webp`.
     Acepta tanto nombres finales (`_bg.*`, `_fg.*`) como salidas directas (`_1.*`, `_2.*`).
-    Si falta el wallpaper unido en la raíz, lo compone automáticamente a `<Stem>.jpg`.
+    Si falta el wallpaper unido en la raíz, lo compone primero desde los originales sin recomprimir
+    con calidad 95 y chroma 4:4:4 (`subsampling=0`).
     """
     if not depth_dir.exists() or not depth_dir.is_dir():
         return {}, 0, 0
 
-    converted = 0
-    candidate_stems: set[str] = set()
+    bg_sources: dict[str, Path] = {}
+    fg_sources: dict[str, Path] = {}
     for item in sorted(depth_dir.iterdir(), key=lambda p: p.name):
         if not item.is_file() or item.name.startswith("."):
             continue
@@ -233,32 +249,43 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
 
         if bg_match:
             base_stem = bg_match.group(1)
-            candidate_stems.add(base_stem)
-            target = depth_dir / f"{base_stem}_bg.jpg"
-            if item != target:
-                convert_depth_background(item, target)
-                item.unlink()
-                converted += 1
+            # Prioriza fuente nueva sobre el archivo ya convertido si coexisten.
+            if base_stem not in bg_sources or item.name != f"{base_stem}_bg.jpg":
+                bg_sources[base_stem] = item
         elif fg_match:
             base_stem = fg_match.group(1)
-            candidate_stems.add(base_stem)
-            target = depth_dir / f"{base_stem}_fg.webp"
-            if item != target:
-                convert_depth_foreground(item, target)
-                item.unlink()
-                converted += 1
+            if base_stem not in fg_sources or item.name != f"{base_stem}_fg.webp":
+                fg_sources[base_stem] = item
 
+    # 1) Componer wallpaper completo en la raíz directamente desde los originales (sin doble pérdida).
     existing_root_stems = {w.stem for w in list_root_wallpapers(repo_root)}
     composed_count = 0
+    for base_stem in sorted(bg_sources.keys() & fg_sources.keys()):
+        if base_stem not in existing_root_stems:
+            compose_root_wallpaper(bg_sources[base_stem], fg_sources[base_stem], repo_root / f"{base_stem}.jpg")
+            composed_count += 1
+
+    # 2) Convertir/optimizar las capas en Depth/.
+    converted = 0
+    for base_stem, src in sorted(bg_sources.items()):
+        target = depth_dir / f"{base_stem}_bg.jpg"
+        if src != target:
+            convert_depth_background(src, target)
+            src.unlink()
+            converted += 1
+    for base_stem, src in sorted(fg_sources.items()):
+        target = depth_dir / f"{base_stem}_fg.webp"
+        if src != target:
+            convert_depth_foreground(src, target)
+            src.unlink()
+            converted += 1
+
     pairs: dict[str, tuple[str, str]] = {}
-    for base_stem in sorted(candidate_stems):
+    for base_stem in sorted(bg_sources.keys() | fg_sources.keys()):
         bg_file = depth_dir / f"{base_stem}_bg.jpg"
         fg_file = depth_dir / f"{base_stem}_fg.webp"
         if bg_file.is_file() and fg_file.is_file():
             pairs[base_stem] = (bg_file.name, fg_file.name)
-            if base_stem not in existing_root_stems:
-                compose_root_wallpaper(bg_file, fg_file, repo_root / f"{base_stem}.jpg")
-                composed_count += 1
     return pairs, converted, composed_count
 
 
