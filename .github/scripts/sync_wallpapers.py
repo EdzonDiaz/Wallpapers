@@ -21,8 +21,10 @@ except ImportError:
     HAS_PILLOW = False
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm"}
 PREVIEW_DIR_NAME = "Preview"
 DEPTH_DIR_NAME = "Depth"
+LIVE_DIR_NAME = "Live"
 JSON_FILE_NAME = "Walls.json"
 PREVIEW_MAX_WIDTH = 600
 PREVIEW_WEBP_QUALITY = 80
@@ -289,6 +291,68 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
     return pairs, converted, composed_count
 
 
+def optimize_live_video(src: Path, dst: Path) -> bool:
+    """Quita pista de audio y aplica +faststart sin recomprimir el video (copia sin pérdida)."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        if src != dst:
+            shutil.move(str(src), str(dst))
+            return True
+        return False
+
+    has_audio = False
+    ffprobe_bin = shutil.which("ffprobe")
+    if ffprobe_bin:
+        probe = subprocess.run(
+            [ffprobe_bin, "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(src)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        has_audio = bool(probe.stdout.strip())
+
+    if src == dst and not has_audio:
+        return False
+
+    tmp_dst = dst.with_name(f".{dst.stem}_opt.mp4")
+    cmd = [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(src), "-an", "-movflags", "+faststart"]
+    if src.suffix.lower() == ".mp4":
+        cmd += ["-c:v", "copy"]
+    else:
+        cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20"]
+    cmd.append(str(tmp_dst))
+    subprocess.run(cmd, capture_output=True, text=True, check=True)
+    tmp_dst.replace(dst)
+    if src != dst and src.exists():
+        src.unlink()
+    return True
+
+
+def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> tuple[dict[str, str], int]:
+    """Escanea `Live/` para asociar `<Stem>.mp4` con su wallpaper raíz y quitar audio innecesario."""
+    if not live_dir.exists() or not live_dir.is_dir():
+        return {}, 0
+
+    optimized = 0
+    videos: dict[str, str] = {}
+    for item in sorted(live_dir.iterdir(), key=lambda p: p.name):
+        if not item.is_file() or item.name.startswith("."):
+            continue
+        if item.suffix.lower() not in VIDEO_EXTENSIONS:
+            continue
+
+        clean_stem = re.sub(r"\s+", "_", item.stem).strip("_")
+        if clean_stem not in valid_stems:
+            continue
+
+        target = live_dir / f"{clean_stem}.mp4"
+        if optimize_live_video(item, target):
+            optimized += 1
+        if target.is_file():
+            videos[clean_stem] = target.name
+    return videos, optimized
+
+
 def load_existing_entries(json_path: Path) -> list[dict]:
     if not json_path.exists():
         return []
@@ -335,6 +399,9 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
             item.unlink()
             removed_previews += 1
 
+    # 2.5 Sync optional Live videos in Live/
+    live_videos, optimized_live = sync_live_videos(repo_root / LIVE_DIR_NAME, {w.stem for w in wallpapers})
+
     # 3. Rebuild Walls.json preserving existing order & custom metadata
     base_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}"
     existing_entries = load_existing_entries(json_path)
@@ -373,10 +440,13 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
             bg_name, fg_name = depth_pair
             result["backgroundUrl"] = f"{base_url}/{DEPTH_DIR_NAME}/{quote(bg_name)}"
             result["foregroundUrl"] = f"{base_url}/{DEPTH_DIR_NAME}/{quote(fg_name)}"
+        live_name = live_videos.get(wall.stem)
+        if live_name:
+            result["liveUrl"] = f"{base_url}/{LIVE_DIR_NAME}/{quote(live_name)}"
         result["downloadable"] = previous.get("downloadable", True) if previous else True
         if previous:
             for key, value in previous.items():
-                if key in ("backgroundUrl", "foregroundUrl"):
+                if key in ("backgroundUrl", "foregroundUrl", "liveUrl"):
                     continue
                 if key not in result:
                     result[key] = value
@@ -395,7 +465,8 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         f"(new: {len(new_wallpapers)}, renamed: {renamed_count}, "
         f"previews generated: {created_previews}, orphaned previews removed: {removed_previews}, "
         f"depth pairs: {len(depth_pairs)}, depth assets converted: {converted_depth}, "
-        f"root wallpapers composed: {composed_depth})."
+        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, "
+        f"live optimized: {optimized_live})."
     )
 
 
