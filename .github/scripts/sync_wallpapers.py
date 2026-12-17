@@ -292,43 +292,6 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
     return pairs, converted, composed_count
 
 
-def optimize_live_video(src: Path, dst: Path) -> bool:
-    """Quita pista de audio y aplica +faststart sin recomprimir el video (copia sin pérdida)."""
-    ffmpeg_bin = shutil.which("ffmpeg")
-    if not ffmpeg_bin:
-        if src != dst:
-            shutil.move(str(src), str(dst))
-            return True
-        return False
-
-    has_audio = False
-    ffprobe_bin = shutil.which("ffprobe")
-    if ffprobe_bin:
-        probe = subprocess.run(
-            [ffprobe_bin, "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(src)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        has_audio = bool(probe.stdout.strip())
-
-    if src == dst and not has_audio:
-        return False
-
-    tmp_dst = dst.with_name(f".{dst.stem}_opt.mp4")
-    cmd = [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(src), "-an", "-movflags", "+faststart"]
-    if src.suffix.lower() == ".mp4":
-        cmd += ["-c:v", "copy"]
-    else:
-        cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20"]
-    cmd.append(str(tmp_dst))
-    subprocess.run(cmd, capture_output=True, text=True, check=True)
-    tmp_dst.replace(dst)
-    if src != dst and src.exists():
-        src.unlink()
-    return True
-
-
 def is_already_boomerang_loop(video_path: Path) -> bool:
     """Detecta la etiqueta de metadatos `vectra_loop_v1` para no volver a procesar un video ya loopeado."""
     ffprobe_bin = shutil.which("ffprobe")
