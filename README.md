@@ -1,57 +1,56 @@
-# Wallpapers — Catálogo & Pipeline Automatizado
+# Wallpapers
 
-Repositorio central de fondos para los icon packs de **Edzon DM** (100% retrocompatible con dashboards **Blueprint / Frames** en Google Play y con soporte nativo para **Parallax**, **Depth 2 capas** y **Live Wallpapers** en **VectraDashboard**).
-
----
-
-## Estructura del repositorio
-
-```text
-Wallpapers/
-├── Nombre.jpg                    # Wallpaper completo (modo Estático, Parallax 1 capa y apps en Play Store)
-├── Preview/
-│   └── Nombre.webp               # Miniatura optimizada (600px WebP, generada automáticamente)
-├── Depth/                        # Opcional: pares de 2 capas para efecto Depth 3D real
-│   ├── Nombre_bg.jpg             # Capa de fondo limpia (JPEG q92, chroma 4:4:4)
-│   └── Nombre_fg.webp            # Capa frontal recortada con transparencia (WebP RGBA q90)
-├── Live/                         # Opcional: videos en bucle para modo Live Wallpaper
-│   └── Nombre.mp4                # Video H.264 sin audio, +faststart y bucle continuo
-├── Walls.json                    # Índice generado automáticamente por GitHub Actions
-└── .github/
-    ├── scripts/sync_wallpapers.py
-    └── workflows/sync-wallpapers.yml
-```
+Catálogo central y pipeline automatizado de fondos para los icon packs de **Edzon DM**.
+Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo para **Parallax**, **Depth 2 capas** y **Live Wallpapers** en **VectraDashboard**.
 
 ---
 
-## Flujos de trabajo (solo sube archivos y haz `push`)
+## Regla de oro
 
-Al hacer `push` a `main`, **GitHub Actions** ejecuta `.github/scripts/sync_wallpapers.py`, procesa los archivos nuevos, actualiza `Walls.json` y hace commit automático (`[skip ci]`).
+| Qué subir | Dónde ponerlo | Qué hace GitHub Actions al hacer `push` |
+| :--- | :--- | :--- |
+| **Wallpaper normal** (Estático + Parallax 1 capa) | Raíz (`/Nombre.jpg`) | Limpia espacios, genera `Preview/Nombre.webp` y actualiza `Walls.json`. |
+| **Depth 3D** (2 capas) | `Depth/Nombre_1.jpeg` + `Depth/Nombre_2.png` | Compone `/Nombre.jpg` si falta (q95 4:4:4), optimiza `_bg.jpg` + `_fg.webp` y enlaza en `Walls.json`. |
+| **Live Wallpaper** (video) | `Live/Nombre.mp4` | Genera bucle continuo sin audio (`vectra_loop_v1`) una sola vez y enlaza en `Walls.json`. |
 
-### 1. Wallpaper normal (Estático + Parallax 1 capa)
-1. Sube `Mi_Fondo.jpg` (o `.png`/`.webp`) a la **raíz** del repositorio.
-2. Haz `push`.
-   - Se limpian espacios en el nombre (`Mi Fondo.jpg` → `Mi_Fondo.jpg`).
-   - Se genera `Preview/Mi_Fondo.webp` y se añade al inicio de `Walls.json`.
-
-### 2. Wallpaper con **Depth en 2 capas**
-1. Suelta las 2 capas en `Depth/` usando el mismo nombre base:
-   - **Fondo limpio:** `Mi_Fondo_1.jpeg` (o `Mi_Fondo_bg.jpg`)
-   - **Primer plano transparente:** `Mi_Fondo_2.png` (o `Mi_Fondo_fg.webp`)
-2. Haz `push`.
-   - Si `Mi_Fondo.jpg` **ya existe** en la raíz, se conserva intacto sin recomprimir.
-   - Si **no existe** en la raíz, el script lo compone automáticamente desde los originales sin comprimir (`JPEG q95`, chroma `4:4:4` `subsampling=0`) y genera su `Preview/Mi_Fondo.webp`.
-   - Convierte las capas a `Depth/Mi_Fondo_bg.jpg` y `Depth/Mi_Fondo_fg.webp`, elimina los originales pesados e inyecta `backgroundUrl` y `foregroundUrl` en `Walls.json`.
-
-### 3. **Live Wallpaper** (video en bucle)
-1. Sube el video tal como sale de Google Flow a `Live/` con el **mismo nombre base** que su wallpaper raíz (ej. `Eclipse_Deer.jpg` → **`Live/Eclipse_Deer.mp4`**).
-2. Haz `push`.
-   - El script genera automáticamente el bucle continuo *boomerang* sin duplicar los fotogramas de vuelta (`trim=start_frame=1:end_frame=N-1`), elimina el audio (`-an`), aplica `+faststart` y guarda la marca interna `vectra_loop_v1` en los metadatos del MP4 para **nunca volver a procesarlo** en futuros commits.
-   - Agrega automáticamente `liveUrl` en `Walls.json`.
+> **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/` y `Live/` (por ejemplo: `Eclipse_Deer.jpg`, `Depth/Eclipse_Deer_1.jpeg`, `Depth/Eclipse_Deer_2.png`, `Live/Eclipse_Deer.mp4`).
 
 ---
 
-## Formato de `Walls.json` y retrocompatibilidad
+## Cómo agregar cada tipo de wallpaper
+
+### 1. Wallpaper estático *(incluye Parallax de 1 capa automático)*
+1. Coloca la imagen en la **raíz** del repositorio (`Mi_Fondo.jpg`, `.png` o `.webp`).
+2. Haz `commit` y `push` a `main`.
+
+### 2. Wallpaper **Depth** *(2 capas con profundidad 3D real)*
+1. Coloca las dos capas dentro de `Depth/`:
+   - **Capa de fondo limpia:** `Mi_Fondo_1.jpeg` *(o `Mi_Fondo_bg.jpg`)*
+   - **Capa frontal transparente:** `Mi_Fondo_2.png` *(o `Mi_Fondo_fg.webp`)*
+2. Haz `commit` y `push` a `main`.
+   - Si ya existe `/Mi_Fondo.jpg` en la raíz, **se conserva intacto** sin recomprimir.
+   - Si no existe, se compone automáticamente desde los originales en alta calidad (`JPEG q95`, chroma `4:4:4`).
+
+### 3. **Live Wallpaper** *(video vertical en bucle)*
+1. Asegúrate de tener su imagen estática en la raíz (`/Mi_Fondo.jpg`).
+2. Coloca el video tal como sale de Google Flow en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
+3. Haz `commit` y `push` a `main`.
+   - El script crea un bucle continuo sin saltos ni audio y graba la etiqueta interna `vectra_loop_v1` en los metadatos para **no volver a procesarlo** en futuros commits.
+
+---
+
+## Qué NO debes tocar manualmente
+
+- **`Preview/`** — Todas las miniaturas (`.webp`, 600 px) se generan y limpian automáticamente; las huérfanas se eliminan solas.
+- **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`).
+- **Archivos ya convertidos en `Depth/` (`*_bg.jpg`, `*_fg.webp`) y `Live/` (`*.mp4`)** — Para actualizar un fondo, simplemente reemplázalo con los nuevos archivos y haz `push`.
+- **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`) y el workflow (`workflows/sync-wallpapers.yml`).
+
+---
+
+## Retrocompatibilidad con Google Play
+
+`Walls.json` mantiene siempre las claves estándar (`name`, `author`, `url`, `thumbnail`, `downloadable`) y añade campos opcionales solo cuando existen capas o video:
 
 ```json
 {
@@ -66,19 +65,18 @@ Al hacer `push` a `main`, **GitHub Actions** ejecuta `.github/scripts/sync_wallp
 }
 ```
 
-- **Apps anteriores en Google Play (Blueprint / Frames):** leen `url`, `thumbnail` y `downloadable` e ignoran los campos opcionales (`backgroundUrl`, `foregroundUrl`, `liveUrl`). No se rompe nada.
-- **VectraDashboard:**
-  - Usa `url` para modo **Estático** y **Parallax 1 capa**.
-  - Si existen `backgroundUrl` + `foregroundUrl`, el botón **Parallax** sube automáticamente a **Depth 3D en 2 capas**.
-  - Si existe `liveUrl`, muestra además el botón **Live** con vista previa de video y *auto-fit* AMOLED (0% zoom en fondos negros `#000000`).
+- **Icon packs anteriores (Blueprint / Frames):** usan `url` y `thumbnail` e ignoran los campos opcionales sin errores.
+- **VectraDashboard:** activa automáticamente **Depth 2 capas** si existen `backgroundUrl`/`foregroundUrl`, **Live** si existe `liveUrl`, y **Parallax 1 capa** en todos los demás.
 
 ---
 
-## Prompts recomendados para Google Flow (`Memoria`)
+## Prompts de producción (Google Flow)
 
-En **Google Flow** → *Configuración de agentes* → **Memoria**, guarda estas dos reglas reutilizables (video: `Omni 1.2 Flash`, `9:16`, *Generar videos sin sonido* activado):
+Configuración recomendada en Flow: modelo **`Omni 1.2 Flash`**, relación **`9:16`** y **`Generar videos sin sonido`** activado.
 
-### Memoria 1 — `Live Wallpapers AMOLED (Loop)`
+<details>
+<summary><strong>Memoria 1 — Live Wallpapers AMOLED (Loop)</strong></summary>
+
 ```text
 Cuando te suba un wallpaper para animarlo como Live Wallpaper:
 - Usa siempre la imagen adjunta como fotograma inicial (Start Frame) Y como fotograma final (End Frame) para bucle infinito continuo.
@@ -89,7 +87,11 @@ Cuando te suba un wallpaper para animarlo como Live Wallpaper:
 - Nunca agregues chispas, partículas flotantes, humo extra ni aros/ondas expandiéndose a menos que yo lo pida explícitamente.
 ```
 
-### Memoria 2 — `Depth 2 Capas (Nano Banana)`
+</details>
+
+<details>
+<summary><strong>Memoria 2 — Depth 2 Capas (Nano Banana)</strong></summary>
+
 ```text
 Cuando te pida separar un wallpaper en 2 capas para efecto Depth/Parallax:
 - Genera 2 imágenes independientes 100% alineadas píxel a píxel con el mismo encuadre, proporción, escala y colores (sin zoom, sin recortar y sin mover al sujeto).
@@ -97,16 +99,15 @@ Cuando te pida separar un wallpaper en 2 capas para efecto Depth/Parallax:
 - Imagen 2 (Primer plano): conserva únicamente al sujeto principal en su posición y tamaño exactos, con bordes limpios sin halos, sobre fondo 100% transparente (PNG alfa = 0).
 ```
 
+</details>
+
 ---
 
-## Ejecución local manual (opcional)
+## Ejecución local *(opcional)*
 
-Si prefieres ejecutar el script en tu Mac antes de hacer `push`:
+No es necesaria si usas GitHub Actions, pero puedes correr el sincronizador localmente (requiere Python 3, `pillow` y `ffmpeg`/`ffprobe`):
 
 ```bash
 python3 .github/scripts/sync_wallpapers.py
-# Regenerar todas las miniaturas en Preview/:
-python3 .github/scripts/sync_wallpapers.py --force-previews
+python3 .github/scripts/sync_wallpapers.py --force-previews  # Regenera todas las miniaturas
 ```
-
-Requisitos locales: Python 3 + `pillow` (para `Preview/` y `Depth/`) y `ffmpeg`/`ffprobe` (para `Live/`). En GitHub Actions todo se instala y ejecuta automáticamente.
