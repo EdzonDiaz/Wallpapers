@@ -7,7 +7,8 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Wolf.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "interactiveEffect": "wolf_stars"
     },
     {
         "name": "",
