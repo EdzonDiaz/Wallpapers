@@ -11,7 +11,7 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
 | :--- | :--- | :--- |
 | **Wallpaper normal** (Estático + Parallax 1 capa) | Raíz (`/Nombre.jpg`) | Limpia espacios, genera `Preview/Nombre.webp` y actualiza `Walls.json`. |
 | **Depth 3D** (2 capas) | `Depth/Nombre_1.jpeg` + `Depth/Nombre_2.png` | Compone `/Nombre.jpg` si falta (q95 4:4:4), optimiza `_bg.jpg` + `_fg.webp` y enlaza en `Walls.json`. |
-| **Live Wallpaper** (video) | `Live/Nombre.mp4` | Genera bucle continuo sin audio (`vectra_loop_v1`) una sola vez y enlaza en `Walls.json`. |
+| **Live Wallpaper** (video) | `Live/Nombre.mp4` | Se sube con el loop ya listo; el script **no lo modifica**, solo lo enlaza en `Walls.json`. |
 
 > **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/` y `Live/` (por ejemplo: `Eclipse_Deer.jpg`, `Depth/Eclipse_Deer_1.jpeg`, `Depth/Eclipse_Deer_2.png`, `Live/Eclipse_Deer.mp4`).
 
@@ -33,9 +33,9 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
 
 ### 3. **Live Wallpaper** *(video vertical en bucle)*
 1. Asegúrate de tener su imagen estática en la raíz (`/Mi_Fondo.jpg`).
-2. Coloca el video tal como sale de Google Flow en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
+2. Prepara el loop final **antes de subirlo** (con IA o a mano), revísalo y colócalo en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
 3. Haz `commit` y `push` a `main`.
-   - El script crea un bucle continuo sin saltos ni audio y graba la etiqueta interna `vectra_loop_v1` en los metadatos para **no volver a procesarlo** en futuros commits.
+   - El script **nunca convierte, recodifica, renombra ni borra** los videos: solo añade `liveUrl` en `Walls.json`. Lo que subes es exactamente lo que se publica.
 
 ---
 

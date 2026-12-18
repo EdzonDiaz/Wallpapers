@@ -31,7 +31,6 @@ PREVIEW_WEBP_QUALITY = 80
 DEPTH_BG_JPEG_QUALITY = 92
 DEPTH_FG_WEBP_QUALITY = 90
 ROOT_COMPOSED_JPEG_QUALITY = 95
-LIVE_LOOP_MARKER = "vectra_loop_v1"
 
 
 def natural_sort_key(text: str) -> list[int | str]:
@@ -292,125 +291,29 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
     return pairs, converted, composed_count
 
 
-def is_already_boomerang_loop(video_path: Path) -> bool:
-    """Detecta la etiqueta de metadatos `vectra_loop_v1` para no volver a procesar un video ya loopeado."""
-    ffprobe_bin = shutil.which("ffprobe")
-    if not ffprobe_bin:
-        return False
-    probe = subprocess.run(
-        [
-            ffprobe_bin,
-            "-v",
-            "error",
-            "-show_entries",
-            "format_tags=comment",
-            "-of",
-            "default=noprint_wrappers=1:nokey=1",
-            str(video_path),
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return LIVE_LOOP_MARKER in probe.stdout
-
-
-def build_boomerang_loop(src: Path, dst: Path) -> None:
-    """Crea un bucle continuo ping-pong sin duplicar los fotogramas de vuelta, sin audio y marcado con `vectra_loop_v1`."""
-    ffmpeg_bin = shutil.which("ffmpeg")
-    ffprobe_bin = shutil.which("ffprobe")
-    if not ffmpeg_bin or not ffprobe_bin:
-        raise RuntimeError("Both 'ffmpeg' and 'ffprobe' are required to build boomerang Live loops.")
-
-    probe = subprocess.run(
-        [
-            ffprobe_bin,
-            "-v",
-            "error",
-            "-select_streams",
-            "v:0",
-            "-count_packets",
-            "-show_entries",
-            "stream=nb_read_packets",
-            "-of",
-            "csv=p=0",
-            str(src),
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    nb_frames = int(probe.stdout.strip().splitlines()[0])
-    if nb_frames < 4:
-        raise RuntimeError(f"Video {src.name} has too few frames ({nb_frames}) for boomerang loop.")
-
-    end_frame = nb_frames - 1
-    tmp_dst = dst.with_name(f".{dst.stem}_loop.mp4")
-    cmd = [
-        ffmpeg_bin,
-        "-y",
-        "-loglevel",
-        "error",
-        "-i",
-        str(src),
-        "-filter_complex",
-        f"[0:v]split[fwd][rev_in];[rev_in]reverse,trim=start_frame=1:end_frame={end_frame},setpts=PTS-STARTPTS[rev];[fwd][rev]concat=n=2:v=1:a=0[v]",
-        "-map",
-        "[v]",
-        "-an",
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-crf",
-        "20",
-        "-preset",
-        "slow",
-        "-movflags",
-        "+faststart",
-        "-metadata",
-        f"comment={LIVE_LOOP_MARKER}",
-        str(tmp_dst),
-    ]
-    subprocess.run(cmd, capture_output=True, text=True, check=True)
-    tmp_dst.replace(dst)
-    if src != dst and src.exists():
-        src.unlink()
-
-
-def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> tuple[dict[str, str], int]:
+def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> dict[str, str]:
     """
-    Escanea `Live/` para asociar `<Stem>.mp4` con su wallpaper raíz:
-    - Cualquier video nuevo (sin marca `vectra_loop_v1`) se convierte automáticamente una sola vez
-      en bucle continuo boomerang sin audio y queda marcado para nunca re-procesarse.
-    - También acepta `<Stem>_raw.*` por compatibilidad.
+    Escanea `Live/` y asocia cada `<Stem>.mp4` (o `.mov`/`.webm`) con su wallpaper raíz.
+    Solo lectura: los videos se suben ya preparados (loop listo) y el script NUNCA los
+    convierte, recodifica, renombra ni borra; solo los enlaza en `Walls.json`.
     """
     if not live_dir.exists() or not live_dir.is_dir():
-        return {}, 0
+        return {}
 
-    optimized = 0
     videos: dict[str, str] = {}
     for item in sorted(live_dir.iterdir(), key=lambda p: p.name):
         if not item.is_file() or item.name.startswith("."):
             continue
         if item.suffix.lower() not in VIDEO_EXTENSIONS:
             continue
-
-        clean_stem = re.sub(r"\s+", "_", item.stem).strip("_")
-        base_stem = re.sub(r"_raw$", "", clean_stem, flags=re.IGNORECASE)
-        if base_stem not in valid_stems:
+        if item.stem not in valid_stems:
+            print(f"Live: '{item.name}' ignorado (no existe wallpaper raíz '{item.stem}').")
             continue
-
-        target = live_dir / f"{base_stem}.mp4"
-        if item == target and is_already_boomerang_loop(item):
-            videos[base_stem] = target.name
-            continue
-
-        build_boomerang_loop(item, target)
-        optimized += 1
-        if target.is_file():
-            videos[base_stem] = target.name
-    return videos, optimized
+        # Si hay varios formatos para el mismo wallpaper, se prefiere .mp4.
+        current = videos.get(item.stem)
+        if current is None or item.suffix.lower() == ".mp4":
+            videos[item.stem] = item.name
+    return videos
 
 
 def load_existing_entries(json_path: Path) -> list[dict]:
@@ -460,7 +363,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
             removed_previews += 1
 
     # 2.5 Sync optional Live videos in Live/
-    live_videos, optimized_live = sync_live_videos(repo_root / LIVE_DIR_NAME, {w.stem for w in wallpapers})
+    live_videos = sync_live_videos(repo_root / LIVE_DIR_NAME, {w.stem for w in wallpapers})
 
     # 3. Rebuild Walls.json preserving existing order & custom metadata
     base_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}"
@@ -525,8 +428,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         f"(new: {len(new_wallpapers)}, renamed: {renamed_count}, "
         f"previews generated: {created_previews}, orphaned previews removed: {removed_previews}, "
         f"depth pairs: {len(depth_pairs)}, depth assets converted: {converted_depth}, "
-        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, "
-        f"live optimized: {optimized_live})."
+        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)})."
     )
 
 
