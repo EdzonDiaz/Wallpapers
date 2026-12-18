@@ -56,13 +56,13 @@
         "downloadable": true
     },
     {
-        "name": "",
+        "name": "Desert Oasis",
         "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Midnight_Oasis.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Midnight_Oasis.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Midnight_Oasis_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Midnight_Oasis_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Midnight_Oasis.mp4",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Desert_Oasis.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Desert_Oasis.webp",
+        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_bg.jpg",
+        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_fg.webp",
+        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Desert_Oasis.mp4",
         "downloadable": true
     },
     {
@@ -87,10 +87,10 @@
         "downloadable": true
     },
     {
-        "name": "",
+        "name": "Mount Paozu",
         "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Midnight_Paozu.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Midnight_Paozu.webp",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Mount_Paozu.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Mount_Paozu.webp",
         "downloadable": true
     },
     {

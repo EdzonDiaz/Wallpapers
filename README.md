@@ -12,8 +12,9 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
 | **Wallpaper normal** (Estático + Parallax 1 capa) | Raíz (`/Nombre.jpg`) | Limpia espacios, genera `Preview/Nombre.webp` y actualiza `Walls.json`. |
 | **Depth 3D** (2 capas) | `Depth/Nombre_1.jpeg` + `Depth/Nombre_2.png` | Compone `/Nombre.jpg` si falta (q95 4:4:4), optimiza `_bg.jpg` + `_fg.webp` y enlaza en `Walls.json`. |
 | **Live Wallpaper** (video) | `Live/Nombre.mp4` | Se sube con el loop ya listo; el script **no lo modifica**, solo lo enlaza en `Walls.json`. |
+| **Variante claro/oscuro** | `Variants/Nombre_Variant.jpg` | No la modifica ni la lista como fondo propio; la enlaza como `variantUrl` en la entrada de `/Nombre.jpg`. |
 
-> **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/` y `Live/` (por ejemplo: `Eclipse_Deer.jpg`, `Depth/Eclipse_Deer_1.jpeg`, `Depth/Eclipse_Deer_2.png`, `Live/Eclipse_Deer.mp4`).
+> **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/`, `Live/` y `Variants/` (por ejemplo: `Eclipse_Deer.jpg`, `Depth/Eclipse_Deer_1.jpeg`, `Depth/Eclipse_Deer_2.png`, `Live/Eclipse_Deer.mp4`).
 
 ---
 
@@ -36,6 +37,13 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
 2. Prepara el loop final **antes de subirlo** (con IA o a mano), revísalo y colócalo en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
 3. Haz `commit` y `push` a `main`.
    - El script **nunca convierte, recodifica, renombra ni borra** los videos: solo añade `liveUrl` en `Walls.json`. Lo que subes es exactamente lo que se publica.
+
+### 4. **Variante claro/oscuro** *(otra versión del mismo wallpaper)*
+1. El wallpaper principal va en la raíz (`/Mi_Fondo.jpg`).
+2. Coloca su otra versión (por ejemplo, la de día) en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
+3. Haz `commit` y `push` a `main`.
+   - La variante **no aparece como fondo propio** en Blueprint/Frames; solo se añade `variantUrl` a la entrada principal.
+   - En VectraDashboard, el botón claro/oscuro cambia entre las dos versiones en modo Estático (Live y Depth usan siempre la versión principal).
 
 ---
 

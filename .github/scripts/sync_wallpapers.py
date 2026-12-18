@@ -25,6 +25,7 @@ VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm"}
 PREVIEW_DIR_NAME = "Preview"
 DEPTH_DIR_NAME = "Depth"
 LIVE_DIR_NAME = "Live"
+VARIANTS_DIR_NAME = "Variants"
 JSON_FILE_NAME = "Walls.json"
 PREVIEW_MAX_WIDTH = 600
 PREVIEW_WEBP_QUALITY = 80
@@ -316,6 +317,29 @@ def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> dict[str, str]:
     return videos
 
 
+def sync_variants(variants_dir: Path, valid_stems: set[str]) -> dict[str, str]:
+    """
+    Escanea `Variants/` y asocia `Variants/<Stem>_Variant.<ext>` como la otra versión (claro/oscuro)
+    del wallpaper raíz `<Stem>`. Solo lectura: no convierte, renombra ni borra nada.
+    Las variantes no se listan como wallpapers propios en `Walls.json`.
+    """
+    if not variants_dir.exists() or not variants_dir.is_dir():
+        return {}
+
+    variants: dict[str, str] = {}
+    for item in sorted(variants_dir.iterdir(), key=lambda p: p.name):
+        if not item.is_file() or item.name.startswith("."):
+            continue
+        if item.suffix.lower() not in IMAGE_EXTENSIONS:
+            continue
+        base_stem = re.sub(r"_variant$", "", item.stem, flags=re.IGNORECASE)
+        if base_stem not in valid_stems:
+            print(f"Variants: '{item.name}' ignorado (no existe wallpaper raíz '{base_stem}').")
+            continue
+        variants.setdefault(base_stem, item.name)
+    return variants
+
+
 def load_existing_entries(json_path: Path) -> list[dict]:
     if not json_path.exists():
         return []
@@ -365,6 +389,9 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
     # 2.5 Sync optional Live videos in Live/
     live_videos = sync_live_videos(repo_root / LIVE_DIR_NAME, {w.stem for w in wallpapers})
 
+    # 2.6 Sync optional light/dark variants in Variants/
+    variant_images = sync_variants(repo_root / VARIANTS_DIR_NAME, {w.stem for w in wallpapers})
+
     # 3. Rebuild Walls.json preserving existing order & custom metadata
     base_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}"
     existing_entries = load_existing_entries(json_path)
@@ -406,10 +433,13 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         live_name = live_videos.get(wall.stem)
         if live_name:
             result["liveUrl"] = f"{base_url}/{LIVE_DIR_NAME}/{quote(live_name)}"
+        variant_name = variant_images.get(wall.stem)
+        if variant_name:
+            result["variantUrl"] = f"{base_url}/{VARIANTS_DIR_NAME}/{quote(variant_name)}"
         result["downloadable"] = previous.get("downloadable", True) if previous else True
         if previous:
             for key, value in previous.items():
-                if key in ("backgroundUrl", "foregroundUrl", "liveUrl"):
+                if key in ("backgroundUrl", "foregroundUrl", "liveUrl", "variantUrl"):
                     continue
                 if key not in result:
                     result[key] = value
@@ -428,7 +458,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         f"(new: {len(new_wallpapers)}, renamed: {renamed_count}, "
         f"previews generated: {created_previews}, orphaned previews removed: {removed_previews}, "
         f"depth pairs: {len(depth_pairs)}, depth assets converted: {converted_depth}, "
-        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)})."
+        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, variants: {len(variant_images)})."
     )
 
 
