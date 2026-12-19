@@ -32,6 +32,21 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
    - Si ya existe `/Mi_Fondo.jpg` en la raíz, **se conserva intacto** sin recomprimir.
    - Si no existe, se compone automáticamente desde los originales en alta calidad (`JPEG q95`, chroma `4:4:4`).
 
+#### Usar las 2 capas solo en **Depth** *(y no en Parallax)*
+Si las capas de un fondo no combinan bien al moverse en Parallax, agrega `"parallaxLayers": false` a su entrada en `Walls.json`:
+
+```json
+"foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Mi_Fondo_fg.webp",
+"downloadable": true,
+"parallaxLayers": false
+```
+
+- **Depth** sigue usando las 2 capas, con el reloj entre ellas.
+- **Parallax** mueve la imagen completa (`/Mi_Fondo.jpg`) como una sola pieza.
+- Si no pones el campo, las 2 capas se usan en los dos modos, como siempre.
+- Primero sube las capas y espera a que GitHub Actions cree la entrada; después agrega el campo. El script lo **conserva** en cada `push`.
+- Las versiones de VectraDashboard que no conocen el campo lo ignoran.
+
 ### 3. **Live Wallpaper** *(video vertical en bucle)*
 1. Asegúrate de tener su imagen estática en la raíz (`/Mi_Fondo.jpg`).
 2. Prepara el loop final **antes de subirlo** (con IA o a mano), revísalo y colócalo en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
@@ -50,7 +65,7 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
 ## Qué NO debes tocar manualmente
 
 - **`Preview/`** — Todas las miniaturas (`.webp`, 600 px) se generan y limpian automáticamente; las huérfanas se eliminan solas.
-- **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`).
+- **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `parallaxLayers`). Esos campos sí puedes editarlos a mano.
 - **Archivos ya convertidos en `Depth/` (`*_bg.jpg`, `*_fg.webp`) y `Live/` (`*.mp4`)** — Para actualizar un fondo, simplemente reemplázalo con los nuevos archivos y haz `push`.
 - **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`) y el workflow (`workflows/sync-wallpapers.yml`).
 
@@ -74,7 +89,7 @@ Compatible con apps en Google Play (**Blueprint / Frames**) y con soporte nativo
 ```
 
 - **Icon packs anteriores (Blueprint / Frames):** usan `url` y `thumbnail` e ignoran los campos opcionales sin errores.
-- **VectraDashboard:** activa automáticamente **Depth 2 capas** si existen `backgroundUrl`/`foregroundUrl`, **Live** si existe `liveUrl`, y **Parallax 1 capa** en todos los demás.
+- **VectraDashboard:** activa automáticamente **Depth 2 capas** si existen `backgroundUrl`/`foregroundUrl` (solo en el modo Depth si `parallaxLayers` es `false`), **Live** si existe `liveUrl`, y **Parallax 1 capa** en todos los demás.
 
 ---
 
