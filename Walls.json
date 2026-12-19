@@ -28,7 +28,8 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/F8_Crimson_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/F8_Crimson.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/F8_Crimson_Variant.jpeg",
-        "downloadable": true
+        "downloadable": true,
+        "parallaxLayers": false
     },
     {
         "name": "720S Amber",
@@ -37,7 +38,8 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/720S_Amber.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/720S_Amber.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/720S_Amber_Variant.jpeg",
-        "downloadable": true
+        "downloadable": true,
+        "parallaxLayers": false
     },
     {
         "name": "Susanoo Void",
