@@ -65,24 +65,21 @@ Actualiza el JSON con la configuración del fondo "NOMBRE":
 </details>
 
 ### 3. **Live Wallpaper** *(video vertical en bucle)*
-1. Asegúrate de tener su imagen estática en la raíz (`/Mi_Fondo.jpg`).
-2. Prepara el loop final **antes de subirlo**, revísalo y colócalo en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
-3. Haz `commit` y `push` a `main`.
-   - El script **nunca convierte, recodifica, renombra ni borra** los videos: solo añade `liveUrl` en `Walls.json`. Lo que subes es exactamente lo que se publica.
+1. Asegúrate de tener su fondo estático en la raíz (`/Mi_Fondo.jpg`).
+2. Coloca el video loop `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
+3. Al hacer `commit` y `push`se agregara automaticamente tu video `liveUrl` en `Walls.json`
 
 ### 4. **Variante** *(otra versión del mismo wallpaper)*
 1. El wallpaper principal va en la raíz (`/Mi_Fondo.jpg`).
-2. Coloca su otra versión en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
-3. Haz `commit` y `push` a `main`.
-   - La variante no aparece como fondo propio: solo se añade `variantUrl` a la entrada principal.
+2. Coloca su variante en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
+3. Al hacer `commit` y `push`se agregara automaticamente su variante `variantUrl` en `Walls.json`
 
 ---
 
 ## Qué NO debes tocar manualmente
 
-- **`Preview/`** — Todas las miniaturas (`.webp`, 600 px) se generan y limpian automáticamente; las huérfanas se eliminan solas.
+- **`Preview/`** — Todas las miniaturas se generan en formato webp ligero y limpia miniaturas huérfanas automáticamente.
 - **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `parallaxLayers`, `depthDefault`). Esos campos sí puedes editarlos a mano.
-- **Archivos ya convertidos en `Depth/` (`*_bg.jpg`, `*_fg.webp`) y `Live/` (`*.mp4`)** — Para actualizar un fondo, simplemente reemplázalo con los nuevos archivos y haz `push`.
 - **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`) y el workflow (`workflows/sync-wallpapers.yml`).
 
 ---

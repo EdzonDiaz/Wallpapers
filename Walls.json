@@ -155,6 +155,7 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Desert_Oasis.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpg",
         "downloadable": true,
+        "parallaxLayers": false,
         "depthDefault": {
             "centerY": 0.6131132,
             "lineColon": false,
