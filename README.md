@@ -44,19 +44,7 @@ Si las capas de un fondo no combinan bien al moverse en Parallax, agrega `"paral
 - Si no pones el campo, las 2 capas se usan en los dos modos, como siempre.
 - Primero sube las capas y espera a que GitHub Actions cree la entrada; después agrega el campo. El script lo **conserva** en cada `push`.
 
-### 3. **Live Wallpaper** *(video vertical en bucle)*
-1. Asegúrate de tener su imagen estática en la raíz (`/Mi_Fondo.jpg`).
-2. Prepara el loop final **antes de subirlo**, revísalo y colócalo en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
-3. Haz `commit` y `push` a `main`.
-   - El script **nunca convierte, recodifica, renombra ni borra** los videos: solo añade `liveUrl` en `Walls.json`. Lo que subes es exactamente lo que se publica.
-
-### 4. **Variante** *(otra versión del mismo wallpaper)*
-1. El wallpaper principal va en la raíz (`/Mi_Fondo.jpg`).
-2. Coloca su otra versión en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
-3. Haz `commit` y `push` a `main`.
-   - La variante no aparece como fondo propio: solo se añade `variantUrl` a la entrada principal.
-
-### 5. **Estilo Depth por defecto** *(cómo abre el reloj la primera vez)*
+#### Estilo por defecto del reloj en **Depth** *(cómo abre la primera vez)*
 El campo opcional `depthDefault` de una entrada de `Walls.json` es el estilo con el que VectraDashboard abre Depth en ese fondo hasta que el usuario lo edite. Sin él, abre con el estilo genérico.
 
 1. Sube el fondo y espera a que GitHub Actions cree su entrada.
@@ -75,6 +63,18 @@ Actualiza el JSON con la configuración del fondo "NOMBRE":
 ```
 
 </details>
+
+### 3. **Live Wallpaper** *(video vertical en bucle)*
+1. Asegúrate de tener su imagen estática en la raíz (`/Mi_Fondo.jpg`).
+2. Prepara el loop final **antes de subirlo**, revísalo y colócalo en `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
+3. Haz `commit` y `push` a `main`.
+   - El script **nunca convierte, recodifica, renombra ni borra** los videos: solo añade `liveUrl` en `Walls.json`. Lo que subes es exactamente lo que se publica.
+
+### 4. **Variante** *(otra versión del mismo wallpaper)*
+1. El wallpaper principal va en la raíz (`/Mi_Fondo.jpg`).
+2. Coloca su otra versión en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
+3. Haz `commit` y `push` a `main`.
+   - La variante no aparece como fondo propio: solo se añade `variantUrl` a la entrada principal.
 
 ---
 
