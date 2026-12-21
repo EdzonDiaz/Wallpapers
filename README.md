@@ -53,12 +53,9 @@ Si las capas de un fondo no combinan bien al moverse en Parallax, agrega `"paral
 3. Haz `commit` y `push` a `main`.
    - El script **nunca convierte, recodifica, renombra ni borra** los videos: solo añade `liveUrl` en `Walls.json`. Lo que subes es exactamente lo que se publica.
 
-### 4. **Variante claro/oscuro** *(otra versión del mismo wallpaper)*
+### 4. **Variante** *(otra versión del mismo wallpaper)*
 1. El wallpaper principal va en la raíz (`/Mi_Fondo.jpg`).
-2. Coloca su otra versión (por ejemplo, la de día) en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
-3. Haz `commit` y `push` a `main`.
-   - La variante **no aparece como fondo propio** en Blueprint/Frames; solo se añade `variantUrl` a la entrada principal.
-   - En VectraDashboard, el botón claro/oscuro cambia entre las dos versiones en modo Estático (Live y Depth usan siempre la versión principal).
+2. Coloca su otra versión en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`)
 
 ---
 
@@ -71,34 +68,13 @@ Si las capas de un fondo no combinan bien al moverse en Parallax, agrega `"paral
 
 ---
 
-## Retrocompatibilidad con Google Play
-
-`Walls.json` mantiene siempre las claves estándar (`name`, `author`, `url`, `thumbnail`, `downloadable`) y añade campos opcionales solo cuando existen capas o video:
-
-```json
-{
-    "name": "",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Deer.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Eclipse_Deer.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Deer.mp4",
-    "downloadable": true
-}
-```
-
-- **Icon packs anteriores (Blueprint / Frames):** usan `url` y `thumbnail` e ignoran los campos opcionales sin errores.
-- **VectraDashboard:** activa automáticamente **Depth 2 capas** si existen `backgroundUrl`/`foregroundUrl` (solo en el modo Depth si `parallaxLayers` es `false`), **Live** si existe `liveUrl`, y **Parallax 1 capa** en todos los demás.
-
----
 
 ## Prompts de producción (Google Flow)
 
 Configuración recomendada en Flow: modelo **`Omni 1.2 Flash`**, relación **`9:16`** y **`Generar videos sin sonido`** activado.
 
 <details>
-<summary><strong>Memoria 1 — Live Wallpapers AMOLED (Loop)</strong></summary>
+<summary><strong>Live Wallpapers (Google Flow)</strong></summary>
 
 ```text
 Cuando te suba un wallpaper para animarlo como Live Wallpaper:
@@ -113,7 +89,7 @@ Cuando te suba un wallpaper para animarlo como Live Wallpaper:
 </details>
 
 <details>
-<summary><strong>Memoria 2 — Depth 2 Capas (Nano Banana)</strong></summary>
+<summary><strong>Depth 2 Capas (Nano Banana)</strong></summary>
 
 ```text
 Cuando te pida separar un wallpaper en 2 capas para efecto Depth/Parallax:
@@ -123,14 +99,3 @@ Cuando te pida separar un wallpaper en 2 capas para efecto Depth/Parallax:
 ```
 
 </details>
-
----
-
-## Ejecución local *(opcional)*
-
-No es necesaria si usas GitHub Actions, pero puedes correr el sincronizador localmente (requiere Python 3, `pillow` y `ffmpeg`/`ffprobe`):
-
-```bash
-python3 .github/scripts/sync_wallpapers.py
-python3 .github/scripts/sync_wallpapers.py --force-previews  # Regenera todas las miniaturas
-```

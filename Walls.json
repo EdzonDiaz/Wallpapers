@@ -7,7 +7,24 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Wolf.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "font": "Wire",
+            "scale": 1.273842,
+            "centerY": 0.5345813,
+            "mode": "Sides",
+            "lineColon": false,
+            "sidesGap": 0.28752315,
+            "showDate": true,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 4,
+            "beforeRows": {
+                "scale": 1.45,
+                "centerX": 0.6992593,
+                "centerY": 0.2675076
+            }
+        }
     },
     {
         "name": "Eclipse Deer",
@@ -17,7 +34,23 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Deer.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "font": "TallOutline",
+            "scale": 1.0327522,
+            "centerY": 0.20429276,
+            "lineColon": false,
+            "lineSides": true,
+            "rowsDiagonal": true,
+            "diagonalInverted": true,
+            "bigHourMinutesMiddle": true,
+            "sidesGap": 0.19095197,
+            "showDate": true,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 4,
+            "colorArgb": -1539909
+        }
     },
     {
         "name": "F8 Crimson",
@@ -29,7 +62,21 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/F8_Crimson.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/F8_Crimson_Variant.jpeg",
         "downloadable": true,
-        "parallaxLayers": false
+        "parallaxLayers": false,
+        "depthDefault": {
+            "font": "Cyber",
+            "scale": 1.2942804,
+            "fadeBottom": true,
+            "centerX": 0.6742593,
+            "centerY": 0.33764675,
+            "mode": "Stacked",
+            "rowsDiagonal": true,
+            "bigHourMinutesBottom": true,
+            "stairsVariant": 1,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 7
+        }
     },
     {
         "name": "720S Amber",
@@ -41,7 +88,22 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/720S_Amber.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/720S_Amber_Variant.jpeg",
         "downloadable": true,
-        "parallaxLayers": false
+        "parallaxLayers": false,
+        "depthDefault": {
+            "font": "Concert",
+            "scale": 1.6863015,
+            "centerX": 0.56777775,
+            "centerY": 0.33044958,
+            "mode": "Diagonal",
+            "lineColon": false,
+            "rowsDiagonal": true,
+            "bigHourMinutesMiddle": true,
+            "stairsVariant": 1,
+            "looseColumn": true,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 3
+        }
     },
     {
         "name": "Susanoo Void",
@@ -51,7 +113,13 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Susanoo_Void_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Susanoo_Void_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Susanoo_Void.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "centerY": 0.24979752,
+            "lineColon": false,
+            "sidesGap": 0.28752315,
+            "showDate": true
+        }
     },
     {
         "name": "Kurama Glow",
@@ -61,7 +129,21 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Kurama_Glow_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Kurama_Glow_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Kurama_Glow.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "scale": 0.96267414,
+            "centerY": 0.37112853,
+            "mode": "Sides",
+            "lineColon": false,
+            "sidesGap": 0.25533274,
+            "duoVariant": 2,
+            "colorArgb": -948395,
+            "beforeRows": {
+                "scale": 1.45,
+                "centerX": 0.5,
+                "centerY": 0.2045
+            }
+        }
     },
     {
         "name": "Desert Oasis",
@@ -72,7 +154,14 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Desert_Oasis.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpg",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "centerY": 0.6131132,
+            "lineColon": false,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 6
+        }
     },
     {
         "name": "Mount Paozu",
@@ -83,7 +172,20 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Mount_Paozu_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Mount_Paozu.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Mount_Paozu_Variant.jpg",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "opacity": 0.67164993,
+            "fadeBottom": true,
+            "centerX": 0.6085783,
+            "centerY": 0.24086852,
+            "mode": "BigHour",
+            "bigHourMinutesBottom": true,
+            "stairsVariant": 1,
+            "looseColumn": true,
+            "showDate": true,
+            "duoVariant": 3,
+            "colorArgb": -5395212
+        }
     },
     {
         "name": "Sage Jade",
@@ -93,7 +195,20 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Sage_Jade_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Sage_Jade_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Sage_Jade.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "font": "Moirai",
+            "fontWeight": 2,
+            "scale": 0.9429098,
+            "fadeBottom": true,
+            "centerY": 0.2080709,
+            "lineColon": false,
+            "sidesGap": 0.28752315,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 6,
+            "colorArgb": -13779767
+        }
     },
     {
         "name": "Reyna Violet",
@@ -103,7 +218,14 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_fg.webp",
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Reyna_Violet.mp4",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "font": "Gothic",
+            "centerY": 0.24688812,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 6
+        }
     },
     {
         "name": "",
