@@ -30,8 +30,20 @@ JSON_FILE_NAME = "Walls.json"
 PREVIEW_MAX_WIDTH = 600
 PREVIEW_WEBP_QUALITY = 80
 DEPTH_BG_JPEG_QUALITY = 92
-DEPTH_FG_WEBP_QUALITY = 90
+DEPTH_FG_WEBP_QUALITY = 95
 ROOT_COMPOSED_JPEG_QUALITY = 95
+
+
+def warn(message: str) -> None:
+    """Aviso visible en el resumen de GitHub Actions (y en la consola al ejecutarlo a mano)."""
+    print(f"::warning::{message}")
+
+
+def display_name(stem: str) -> str:
+    """Nombre a partir del archivo (`F8_Crimson` → `F8 Crimson`). Los genéricos `WallNN` se quedan sin nombre."""
+    if re.fullmatch(r"wall[ _-]*\d*", stem, flags=re.IGNORECASE):
+        return ""
+    return " ".join(stem.replace("_", " ").split())
 
 
 def natural_sort_key(text: str) -> list[int | str]:
@@ -259,6 +271,12 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
             base_stem = fg_match.group(1)
             if base_stem not in fg_sources or item.name != f"{base_stem}_fg.webp":
                 fg_sources[base_stem] = item
+        else:
+            warn(f"Depth: '{item.name}' ignorado (el nombre debe terminar en _bg o _fg).")
+
+    for base_stem in sorted(bg_sources.keys() ^ fg_sources.keys()):
+        missing = "_fg" if base_stem in bg_sources else "_bg"
+        warn(f"Depth: a '{base_stem}' le falta la capa {base_stem}{missing}; no tendrá Depth.")
 
     # 1) Componer wallpaper completo en la raíz directamente desde los originales (sin doble pérdida).
     existing_root_stems = {w.stem for w in list_root_wallpapers(repo_root)}
@@ -308,7 +326,7 @@ def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> dict[str, str]:
         if item.suffix.lower() not in VIDEO_EXTENSIONS:
             continue
         if item.stem not in valid_stems:
-            print(f"Live: '{item.name}' ignorado (no existe wallpaper raíz '{item.stem}').")
+            warn(f"Live: '{item.name}' ignorado (no existe wallpaper raíz '{item.stem}').")
             continue
         # Si hay varios formatos para el mismo wallpaper, se prefiere .mp4.
         current = videos.get(item.stem)
@@ -334,7 +352,7 @@ def sync_variants(variants_dir: Path, valid_stems: set[str]) -> dict[str, str]:
             continue
         base_stem = re.sub(r"_variant$", "", item.stem, flags=re.IGNORECASE)
         if base_stem not in valid_stems:
-            print(f"Variants: '{item.name}' ignorado (no existe wallpaper raíz '{base_stem}').")
+            warn(f"Variants: '{item.name}' ignorado (no existe wallpaper raíz '{base_stem}').")
             continue
         variants.setdefault(base_stem, item.name)
     return variants
@@ -419,7 +437,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         wall = wallpapers_by_name[filename]
         p_name = preview_name_for(wall)
         result: dict = {}
-        result["name"] = previous.get("name", "") if previous else ""
+        result["name"] = (previous.get("name") if previous else "") or display_name(wall.stem)
         result["author"] = previous.get("author", "") if previous else ""
         if previous and "collections" in previous:
             result["collections"] = previous["collections"]

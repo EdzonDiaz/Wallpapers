@@ -16,6 +16,9 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 
 > **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/`, `Live/` y `Variants/`.
 
+- El nombre que se ve en la app se rellena solo desde el archivo (`F8_Crimson` → *F8 Crimson*) si está vacío. Los `WallNN` se quedan sin nombre.
+- Si algo no coincide o a un **Depth** le falta una capa, aparece un aviso en la ejecución de GitHub Actions.
+
 ---
 
 ## **Agregar un wallpaper y sus modos**
@@ -27,13 +30,13 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 
 ### 2. Wallpaper Variante *(otra versión del mismo wallpaper)*
 - Coloca su variante dentro de `Variants/` (mismo nombre + `_Variant`)
-- Al hacer `commit` y `push` se agregara automaticamente en `Walls.json` como `"variantUrl"`
+- Al hacer `commit` y `push` se agregará automáticamente en `Walls.json` como `"variantUrl"`
 
 ### 3. Wallpaper **Depth** *(2 capas)*
 * Coloca las dos capas del wallpaper dentro de `Depth/`:
    - Capa 1: Fondo completo y limpio (mismo nombre + `_bg`)
    - Capa 2: Objeto frontal transparente (mismo nombre + `_fg`)
-* Al hacer `commit` y `push` se agregara automaticamente en `Walls.json` como `"backgroundUrl"` y `"foregroundUrl"`
+* Al hacer `commit` y `push` se agregará automáticamente en `Walls.json` como `"backgroundUrl"` y `"foregroundUrl"`
 
 - Si deseas usar las 2 capas solo en **Depth** *(y no en Parallax)* agrega a su entrada en `Walls.json` esto:
 
@@ -42,22 +45,31 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 ```
 
 
-#### Agregar una configuracion personalizada del reloj en **Depth**
+#### Agregar una configuración personalizada del reloj en **Depth**
 Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
-- La forma de conseguir esas propiedades es desde tu telefono mediante Claude o Antigravity por medio de este prompt:
+1. En la app, abre el wallpaper, entra en **Depth** y ajusta el reloj a tu gusto.
+2. Mantén pulsado el botón **Depth** hasta que salga *Estilo del reloj copiado*.
+3. Pega lo copiado dentro de la entrada de ese wallpaper en `Walls.json`, con una coma entre ese campo y el anterior. Si ya tenía un `"depthDefault"`, reemplázalo. Guarda y haz `commit` y `push`:
 
-```text
-Actualiza el JSON con la configuración del fondo "NOMBRE":
-- Saca de mi teléfono el estilo Depth guardado de ese fondo con una compilación temporal y quita después todo el código de depuración.
-- Pégalo como `depthDefault` en su entrada de /Users/edson/Downloads/GitHub/Wallpapers/Walls.json, sin tocar nada más.
+```json
+"depthDefault": {
+  "font": "Cyber",
+  "scale": 1.2943,
+  "centerX": 0.6743,
+  "centerY": 0.3376,
+  "mode": "Stacked",
+  "autoColor": false,
+  "duoColor": true,
+  "duoVariant": 7
+}
 ```
 
-</details>
+> Si ya habías ajustado ese wallpaper en tu teléfono, verás tu ajuste. Haz doble toque en el reloj para ver el de `Walls.json`.
 
 ### 4. **Live Wallpaper** *(video vertical en bucle)*
 - Coloca su video `.mp4` o `.mov` dentro de `Live/` (mismo nombre del principal)
-- Al hacer `commit` y `push` se agregara automaticamente en `Walls.json` como `"liveUrl"`
+- Al hacer `commit` y `push` se agregará automáticamente en `Walls.json` como `"liveUrl"`
 
 ---
 
