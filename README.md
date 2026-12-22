@@ -1,7 +1,7 @@
 # Wallpapers
 
-Catálogo central y pipeline automatizado de fondos para los icon packs de **Edzon Diaz**.
-Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers** en **VectraDashboard**.
+Catálogo de Wallpapers para los icon packs de **Edzon Diaz**.
+Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 
 ---
 
@@ -18,67 +18,52 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers** 
 
 ---
 
-## Cómo agregar cada tipo de wallpaper
+## **Agregar un wallpaper y sus modos**
 
-### 1. Wallpaper estático
-1. Coloca la imagen en la **raíz** del repositorio (`Mi_Fondo.jpg`, `.png` o `.webp`).
-2. Haz `commit` y `push` a `main`.
+*Todo tiene que estar basado en el Wallpaper principal, sus modos (Variante/Depth/Parallax/Live) son opcionales.*
 
-### 2. Wallpaper **Depth** *(2 capas con profundidad real)*
-1. Coloca las dos capas dentro de `Depth/`:
-   - **Capa de fondo limpia:** `Mi_Fondo_bg.jpeg`
-   - **Capa frontal transparente:** `Mi_Fondo_fg.png`
-2. Haz `commit` y `push` a `main`.
-   - Si ya existe `/Mi_Fondo.jpg` en la raíz, **se conserva intacto** sin recomprimir.
-   - Si no existe, se compone automáticamente desde los originales en alta calidad
+### 1. Wallpaper Principal (Estático)
+- Coloca el wallpaper en la **raíz** del repositorio (`.jpg`, `.png`, `.webp`)
 
-#### Usar las 2 capas solo en **Depth** *(y no en Parallax)*
-Si las capas de un fondo no combinan bien al moverse en Parallax, agrega `"parallaxLayers": false` a su entrada en `Walls.json`:
+### 2. Wallpaper Variante *(otra versión del mismo wallpaper)*
+- Coloca su variante dentro de `Variants/` (mismo nombre + `_Variant`)
+- Al hacer `commit` y `push` se agregara automaticamente en `Walls.json` como `"variantUrl"`
+
+### 3. Wallpaper **Depth** *(2 capas)*
+* Coloca las dos capas del wallpaper dentro de `Depth/`:
+   - Capa 1: Fondo completo y limpio (mismo nombre + `_bg`)
+   - Capa 2: Objeto frontal transparente (mismo nombre + `_fg`)
+* Al hacer `commit` y `push` se agregara automaticamente en `Walls.json` como `"backgroundUrl"` y `"foregroundUrl"`
+
+- Si deseas usar las 2 capas solo en **Depth** *(y no en Parallax)* agrega a su entrada en `Walls.json` esto:
 
 ```json
 "parallaxLayers": false
 ```
 
-- **Depth** sigue usando las 2 capas, con el reloj entre ellas.
-- **Parallax** mueve la imagen completa (`/Mi_Fondo.jpg`) como una sola pieza.
-- Si no pones el campo, las 2 capas se usan en los dos modos, como siempre.
-- Primero sube las capas y espera a que GitHub Actions cree la entrada; después agrega el campo. El script lo **conserva** en cada `push`.
 
-#### Estilo por defecto del reloj en **Depth** *(cómo abre la primera vez)*
-El campo opcional `depthDefault` de una entrada de `Walls.json` es el estilo con el que VectraDashboard abre Depth en ese fondo hasta que el usuario lo edite. Sin él, abre con el estilo genérico.
+#### Agregar una configuracion personalizada del reloj en **Depth**
+Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
-1. Sube el fondo y espera a que GitHub Actions cree su entrada.
-2. Deja el fondo en Depth como quieres que se vea.
-3. Pídele a Claude el prompt de abajo: saca el estilo de tu teléfono y lo pone en la entrada.
-4. Revisa el cambio y haz `push`. No hace falta publicar una versión nueva de la app.
-
-<details>
-<summary><strong>Estilo Depth por defecto (Claude)</strong></summary>
+- La forma de conseguir esas propiedades es desde tu telefono mediante Claude o Antigravity por medio de este prompt:
 
 ```text
 Actualiza el JSON con la configuración del fondo "NOMBRE":
 - Saca de mi teléfono el estilo Depth guardado de ese fondo con una compilación temporal y quita después todo el código de depuración.
 - Pégalo como `depthDefault` en su entrada de /Users/edson/Downloads/GitHub/Wallpapers/Walls.json, sin tocar nada más.
-- No hagas commit ni push.
 ```
 
 </details>
 
-### 3. **Live Wallpaper** *(video vertical en bucle)*
-1. Asegúrate de tener su fondo estático en la raíz (`/Mi_Fondo.jpg`).
-2. Coloca el video loop `Live/Mi_Fondo.mp4` *(también acepta `.mov` o `.webm`)*.
-3. Al hacer `commit` y `push`se agregara automaticamente tu video `liveUrl` en `Walls.json`
-
-### 4. **Variante** *(otra versión del mismo wallpaper)*
-1. El wallpaper principal va en la raíz (`/Mi_Fondo.jpg`).
-2. Coloca su variante en `Variants/Mi_Fondo_Variant.jpg` (mismo nombre + `_Variant`).
-3. Al hacer `commit` y `push`se agregara automaticamente su variante `variantUrl` en `Walls.json`
+### 4. **Live Wallpaper** *(video vertical en bucle)*
+- Coloca su video `.mp4` o `.mov` dentro de `Live/` (mismo nombre del principal)
+- Al hacer `commit` y `push` se agregara automaticamente en `Walls.json` como `"liveUrl"`
 
 ---
 
 ## Qué NO debes tocar manualmente
 
-- **`Preview/`** — Todas las miniaturas se generan en formato webp ligero y limpia miniaturas huérfanas automáticamente.
+- **`Preview/`** — Todas las miniaturas se generan en formato webp ligero
 - **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `parallaxLayers`, `depthDefault`). Esos campos sí puedes editarlos a mano.
 - **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`) y el workflow (`workflows/sync-wallpapers.yml`).
 
