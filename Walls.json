@@ -40,16 +40,10 @@
             "scale": 1.0327522,
             "centerY": 0.20429276,
             "lineColon": false,
-            "lineSides": true,
-            "rowsDiagonal": true,
-            "diagonalInverted": true,
-            "bigHourMinutesMiddle": true,
-            "sidesGap": 0.19095197,
             "showDate": true,
             "autoColor": false,
             "duoColor": true,
-            "duoVariant": 4,
-            "colorArgb": -1539909
+            "duoVariant": 4
         }
     },
     {
@@ -70,9 +64,6 @@
             "centerX": 0.6742593,
             "centerY": 0.33764675,
             "mode": "Stacked",
-            "rowsDiagonal": true,
-            "bigHourMinutesBottom": true,
-            "stairsVariant": 1,
             "autoColor": false,
             "duoColor": true,
             "duoVariant": 7
@@ -96,10 +87,6 @@
             "centerY": 0.33044958,
             "mode": "Diagonal",
             "lineColon": false,
-            "rowsDiagonal": true,
-            "bigHourMinutesMiddle": true,
-            "stairsVariant": 1,
-            "looseColumn": true,
             "autoColor": false,
             "duoColor": true,
             "duoVariant": 3
@@ -117,7 +104,6 @@
         "depthDefault": {
             "centerY": 0.24979752,
             "lineColon": false,
-            "sidesGap": 0.28752315,
             "showDate": true
         }
     },
@@ -136,8 +122,6 @@
             "mode": "Sides",
             "lineColon": false,
             "sidesGap": 0.25533274,
-            "duoVariant": 2,
-            "colorArgb": -948395,
             "beforeRows": {
                 "scale": 1.45,
                 "centerX": 0.5,
@@ -181,11 +165,7 @@
             "centerY": 0.24086852,
             "mode": "BigHour",
             "bigHourMinutesBottom": true,
-            "stairsVariant": 1,
-            "looseColumn": true,
-            "showDate": true,
-            "duoVariant": 3,
-            "colorArgb": -5395212
+            "showDate": true
         }
     },
     {
@@ -204,11 +184,9 @@
             "fadeBottom": true,
             "centerY": 0.2080709,
             "lineColon": false,
-            "sidesGap": 0.28752315,
             "autoColor": false,
             "duoColor": true,
-            "duoVariant": 6,
-            "colorArgb": -13779767
+            "duoVariant": 6
         }
     },
     {
