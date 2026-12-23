@@ -16,9 +16,7 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 
 > **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/`, `Live/` y `Variants/`.
 
-- El nombre que se ve en la app se rellena solo desde el archivo (`F8_Crimson` → *F8 Crimson*) si está vacío. Los `WallNN` se quedan sin nombre.
-- Si algo no coincide o a un **Depth** le falta una capa, aparece un aviso en la ejecución de GitHub Actions.
-
+> El nombre que se ve en la app se rellena solo desde el archivo (`F8_Crimson` → *F8 Crimson*)
 ---
 
 ## **Agregar un wallpaper y sus modos**
@@ -48,9 +46,10 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 #### Agregar una configuración personalizada del reloj en **Depth**
 Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
-1. En la app, abre el wallpaper, entra en **Depth** y ajusta el reloj a tu gusto.
-2. Mantén pulsado el botón **Depth** hasta que salga *Estilo del reloj copiado*.
-3. Pega lo copiado dentro de la entrada de ese wallpaper en `Walls.json`, con una coma entre ese campo y el anterior. Si ya tenía un `"depthDefault"`, reemplázalo. Guarda y haz `commit` y `push`:
+1. Sube el wallpaper (`commit` y `push`), espera a que termine la Action de GitHub y haz `pull`.
+2. En la app, abre el wallpaper, entra en **Depth** y ajusta el reloj a tu gusto.
+3. Mantén pulsado el botón **Depth** hasta que salga *Estilo del reloj copiado*.
+4. Pega lo copiado dentro de la entrada de ese wallpaper en `Walls.json`, con una coma entre ese campo y el anterior. Si ya tenía un `"depthDefault"`, reemplázalo. Guarda y haz `commit` y `push`:
 
 ```json
 "depthDefault": {
@@ -64,8 +63,6 @@ Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
   "duoVariant": 7
 }
 ```
-
-> Si ya habías ajustado ese wallpaper en tu teléfono, verás tu ajuste. Haz doble toque en el reloj para ver el de `Walls.json`.
 
 ### 4. **Live Wallpaper** *(video vertical en bucle)*
 - Coloca su video `.mp4` o `.mov` dentro de `Live/` (mismo nombre del principal)
