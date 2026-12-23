@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -32,11 +33,194 @@ PREVIEW_WEBP_QUALITY = 80
 DEPTH_BG_JPEG_QUALITY = 92
 DEPTH_FG_WEBP_QUALITY = 95
 ROOT_COMPOSED_JPEG_QUALITY = 95
+MANAGED_DIR_NAMES = (DEPTH_DIR_NAME, LIVE_DIR_NAME, VARIANTS_DIR_NAME, PREVIEW_DIR_NAME)
+# Formatos de imagen o video que el catálogo no usa: se avisan estén donde estén.
+UNSUPPORTED_EXTENSIONS = {
+    ".heic", ".heif", ".avif", ".jfif", ".tif", ".tiff", ".bmp", ".gif", ".svg",
+    ".psd", ".mkv", ".avi", ".m4v", ".zip", ".rar", ".7z",
+}
+ROLE_PATTERN = re.compile(r"^(.+?)[_\s-]+(bg|fg|variant)$", flags=re.IGNORECASE)
+SIMILAR_NAME_RATIO = 0.88
+
+pending_warnings: list[str] = []
+moved_files: list[str] = []
+
+
+def annotate(level: str, message: str) -> None:
+    escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print(f"::{level}::{escaped}")
 
 
 def warn(message: str) -> None:
-    """Aviso visible en el resumen de GitHub Actions (y en la consola al ejecutarlo a mano)."""
-    print(f"::warning::{message}")
+    """Aviso de algo por resolver a mano. El workflow termina en rojo si queda alguno."""
+    pending_warnings.append(message)
+    annotate("warning", message)
+
+
+def split_role(stem: str) -> tuple[str, str | None]:
+    """`F8 Crimson_BG` → (`F8_Crimson`, `bg`). Sin sufijo conocido, el rol es `None`."""
+    match = ROLE_PATTERN.match(stem.strip())
+    base, role = (match.group(1), match.group(2).lower()) if match else (stem, None)
+    return re.sub(r"\s+", "_", base).strip("_"), role
+
+
+def similar_name(stem: str, candidates: set[str]) -> str | None:
+    """Fondo existente con un nombre casi igual (errata). `Wall_1` y `Wall_2` no cuentan como errata."""
+    best, best_ratio = None, SIMILAR_NAME_RATIO
+    for candidate in sorted(candidates - {stem}):
+        if re.findall(r"\d+", candidate) != re.findall(r"\d+", stem):
+            continue
+        ratio = difflib.SequenceMatcher(None, stem.lower(), candidate.lower()).ratio()
+        if ratio >= best_ratio:
+            best, best_ratio = candidate, ratio
+    return best
+
+
+def suggestion(stem: str, candidates: set[str]) -> str:
+    match = similar_name(stem, candidates)
+    return f" ¿Quisiste decir '{match}'?" if match else ""
+
+
+def is_thumbnail(path: Path) -> bool:
+    """Las miniaturas de `Preview/` son siempre `.webp` de hasta PREVIEW_MAX_WIDTH de ancho."""
+    if path.suffix.lower() != ".webp":
+        return False
+    if not HAS_PILLOW:
+        return True
+    try:
+        with Image.open(path) as img:
+            return img.width <= PREVIEW_MAX_WIDTH
+    except OSError:
+        return False
+
+
+def move_file(repo_root: Path, src: Path, target: Path, occupied: bool) -> None:
+    """Mueve sin reemplazar nunca: si el sitio ya está ocupado, deja ambos archivos y avisa."""
+    source_name = src.relative_to(repo_root).as_posix()
+    target_name = target.relative_to(repo_root).as_posix()
+    if occupied or target.exists():
+        warn(f"'{source_name}' está fuera de lugar y ya hay otro para '{target_name.rsplit('.', 1)[0]}'. No se movió ni reemplazó nada.")
+        return
+    target.parent.mkdir(exist_ok=True)
+    src.rename(target)
+    moved_files.append(f"{source_name} → {target_name}")
+    annotate("notice", f"Movido: {source_name} → {target_name}")
+
+
+def organize_misplaced_files(repo_root: Path) -> None:
+    """
+    Lleva cada archivo a la carpeta que indica su nombre: `_bg`/`_fg` a `Depth/`, `_Variant` a
+    `Variants/` y videos a `Live/`. Lo que no se puede ubicar con seguridad se queda donde está y se avisa.
+    """
+    files = [
+        path
+        for path in sorted(repo_root.rglob("*"))
+        if path.is_file() and not any(part.startswith(".") for part in path.relative_to(repo_root).parts)
+    ]
+    for item in files:
+        relative = item.relative_to(repo_root)
+        folder = relative.parent.as_posix()
+        folder = "" if folder == "." else folder
+        extension = item.suffix.lower()
+
+        if extension in VIDEO_EXTENSIONS:
+            if folder != LIVE_DIR_NAME:
+                stem = re.sub(r"\s+", "_", item.stem).strip("_")
+                live_dir = repo_root / LIVE_DIR_NAME
+                move_file(repo_root, item, live_dir / f"{stem}{extension}", has_stem(live_dir, stem))
+            continue
+
+        if extension not in IMAGE_EXTENSIONS:
+            if extension in UNSUPPORTED_EXTENSIONS or relative.parts[0] in MANAGED_DIR_NAMES:
+                warn(f"'{relative.as_posix()}' ignorado: el formato '{extension or 'sin extensión'}' no se usa aquí.")
+            continue
+
+        if folder == PREVIEW_DIR_NAME and is_thumbnail(item):
+            continue
+
+        base_stem, role = split_role(item.stem)
+        if role in ("bg", "fg"):
+            if folder != DEPTH_DIR_NAME:
+                depth_dir = repo_root / DEPTH_DIR_NAME
+                occupied = has_stem(depth_dir, f"{base_stem}_{role}") or has_stem(
+                    depth_dir, f"{base_stem}_{'1' if role == 'bg' else '2'}"
+                )
+                move_file(repo_root, item, depth_dir / f"{base_stem}_{role}{extension}", occupied)
+        elif role == "variant":
+            if folder != VARIANTS_DIR_NAME:
+                variants_dir = repo_root / VARIANTS_DIR_NAME
+                occupied = has_stem(variants_dir, f"{base_stem}_Variant") or has_stem(variants_dir, base_stem)
+                move_file(repo_root, item, variants_dir / f"{base_stem}_Variant{extension}", occupied)
+        elif folder == LIVE_DIR_NAME:
+            # En Live solo caben videos: una imagen sin sufijo es un wallpaper principal.
+            move_file(repo_root, item, repo_root / f"{base_stem}{extension}", has_stem(repo_root, base_stem))
+        elif folder not in ("", DEPTH_DIR_NAME, VARIANTS_DIR_NAME):
+            # Depth y Variants revisan sus propios nombres más adelante.
+            warn(f"'{relative.as_posix()}' está fuera de lugar y su nombre no aclara dónde va. No se movió.")
+
+
+def has_stem(folder: Path, stem: str) -> bool:
+    """¿Hay ya una imagen o un video con ese nombre, sin importar formato ni mayúsculas?"""
+    if not folder.is_dir():
+        return False
+    return any(
+        item.is_file()
+        and item.suffix.lower() in IMAGE_EXTENSIONS | VIDEO_EXTENSIONS
+        and re.sub(r"\s+", "_", item.stem).strip("_").lower() == stem.lower()
+        for item in folder.iterdir()
+    )
+
+
+def inspect_layer(path: Path) -> tuple[tuple[int, int], bool]:
+    """Tamaño real de la capa y si tiene zonas transparentes."""
+    with Image.open(path) as raw:
+        img = ImageOps.exif_transpose(raw)
+        has_alpha = "A" in img.getbands() or "transparency" in img.info
+        transparent = has_alpha and img.convert("RGBA").getchannel("A").getextrema()[0] < 250
+        return img.size, transparent
+
+
+def depth_pair_is_valid(base_stem: str, bg_path: Path, fg_path: Path) -> bool:
+    """Revisa el contenido de las capas. Un par inválido no se une, convierte ni publica."""
+    if not HAS_PILLOW:
+        return True
+    try:
+        bg_size, bg_transparent = inspect_layer(bg_path)
+        fg_size, fg_transparent = inspect_layer(fg_path)
+    except (OSError, ValueError) as error:
+        warn(f"Depth: no se pudo leer una capa de '{base_stem}' ({error}); no tendrá Depth.")
+        return False
+
+    if not fg_transparent:
+        if bg_transparent:
+            warn(f"Depth: las capas de '{base_stem}' parecen intercambiadas (la transparente es _bg); no tendrá Depth.")
+        else:
+            warn(f"Depth: '{fg_path.name}' no tiene fondo transparente y taparía todo; '{base_stem}' no tendrá Depth.")
+        return False
+    if bg_size != fg_size:
+        warn(
+            f"Depth: las capas de '{base_stem}' tienen tamaños distintos "
+            f"({bg_size[0]}x{bg_size[1]} y {fg_size[0]}x{fg_size[1]}) y podrían quedar desalineadas."
+        )
+    return True
+
+
+def write_action_report() -> None:
+    """Resumen legible en la página de la Action y número de pendientes para el paso final del workflow."""
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path and (moved_files or pending_warnings):
+        lines: list[str] = []
+        if moved_files:
+            lines += ["### Archivos movidos a su carpeta", "", *(f"- {line}" for line in moved_files), ""]
+        if pending_warnings:
+            lines += ["### Por resolver a mano", "", *(f"- {line}" for line in pending_warnings), ""]
+        with open(summary_path, "a", encoding="utf-8") as summary:
+            summary.write("\n".join(lines) + "\n")
+
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as output:
+            output.write(f"pending={len(pending_warnings)}\n")
 
 
 def display_name(stem: str) -> str:
@@ -72,7 +256,8 @@ def list_root_wallpapers(repo_root: Path) -> list[Path]:
     for item in repo_root.iterdir():
         if not item.is_file() or item.name.startswith("."):
             continue
-        if item.suffix.lower() in IMAGE_EXTENSIONS:
+        # Una capa o variante que no se pudo mover nunca se publica como fondo propio.
+        if item.suffix.lower() in IMAGE_EXTENSIONS and split_role(item.stem)[1] is None:
             wallpapers.append(item)
     return sorted(wallpapers, key=lambda p: natural_sort_key(p.name), reverse=True)
 
@@ -274,12 +459,27 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
         else:
             warn(f"Depth: '{item.name}' ignorado (el nombre debe terminar en _bg o _fg).")
 
+    existing_root_stems = {w.stem for w in list_root_wallpapers(repo_root)}
+    for base_stem in sorted(bg_sources.keys() | fg_sources.keys()):
+        match = None if base_stem in existing_root_stems else similar_name(base_stem, existing_root_stems)
+        if match:
+            warn(
+                f"Depth: no existe el wallpaper '{base_stem}'. ¿Quisiste decir '{match}'? "
+                f"Corrige el nombre de las capas o, si es otro fondo, sube también su imagen a la raíz."
+            )
+        elif base_stem in bg_sources and base_stem in fg_sources:
+            if depth_pair_is_valid(base_stem, bg_sources[base_stem], fg_sources[base_stem]):
+                continue
+        else:
+            continue
+        bg_sources.pop(base_stem, None)
+        fg_sources.pop(base_stem, None)
+
     for base_stem in sorted(bg_sources.keys() ^ fg_sources.keys()):
         missing = "_fg" if base_stem in bg_sources else "_bg"
         warn(f"Depth: a '{base_stem}' le falta la capa {base_stem}{missing}; no tendrá Depth.")
 
     # 1) Componer wallpaper completo en la raíz directamente desde los originales (sin doble pérdida).
-    existing_root_stems = {w.stem for w in list_root_wallpapers(repo_root)}
     composed_count = 0
     for base_stem in sorted(bg_sources.keys() & fg_sources.keys()):
         if base_stem not in existing_root_stems:
@@ -326,7 +526,7 @@ def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> dict[str, str]:
         if item.suffix.lower() not in VIDEO_EXTENSIONS:
             continue
         if item.stem not in valid_stems:
-            warn(f"Live: '{item.name}' ignorado (no existe wallpaper raíz '{item.stem}').")
+            warn(f"Live: '{item.name}' ignorado (no existe wallpaper raíz '{item.stem}').{suggestion(item.stem, valid_stems)}")
             continue
         # Si hay varios formatos para el mismo wallpaper, se prefiere .mp4.
         current = videos.get(item.stem)
@@ -352,7 +552,7 @@ def sync_variants(variants_dir: Path, valid_stems: set[str]) -> dict[str, str]:
             continue
         base_stem = re.sub(r"_variant$", "", item.stem, flags=re.IGNORECASE)
         if base_stem not in valid_stems:
-            warn(f"Variants: '{item.name}' ignorado (no existe wallpaper raíz '{base_stem}').")
+            warn(f"Variants: '{item.name}' ignorado (no existe wallpaper raíz '{base_stem}').{suggestion(base_stem, valid_stems)}")
             continue
         variants.setdefault(base_stem, item.name)
     return variants
@@ -379,6 +579,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
     preview_dir.mkdir(exist_ok=True)
     json_path = repo_root / JSON_FILE_NAME
 
+    organize_misplaced_files(repo_root)
     renamed_count = sanitize_wallpaper_filenames(repo_root)
     depth_pairs, converted_depth, composed_depth = sync_depth_layers(repo_root, repo_root / DEPTH_DIR_NAME)
     wallpapers = list_root_wallpapers(repo_root)
@@ -400,7 +601,8 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
     for item in preview_dir.iterdir():
         if not item.is_file() or item.name.startswith("."):
             continue
-        if item.name not in expected_previews:
+        # Solo se borran miniaturas; una imagen pegada aquí por error ya quedó avisada y se conserva.
+        if item.name not in expected_previews and is_thumbnail(item):
             item.unlink()
             removed_previews += 1
 
@@ -473,11 +675,13 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
 
     print(
         f"Synced {len(final_entries)} wallpapers "
-        f"(new: {len(new_wallpapers)}, renamed: {renamed_count}, "
+        f"(new: {len(new_wallpapers)}, moved: {len(moved_files)}, renamed: {renamed_count}, "
         f"previews generated: {created_previews}, orphaned previews removed: {removed_previews}, "
         f"depth pairs: {len(depth_pairs)}, depth assets converted: {converted_depth}, "
-        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, variants: {len(variant_images)})."
+        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, variants: {len(variant_images)}, "
+        f"pending warnings: {len(pending_warnings)})."
     )
+    write_action_report()
 
 
 def main() -> int:

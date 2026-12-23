@@ -6,7 +6,15 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Cristal_Eclipse.webp",
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Cristal_Eclipse_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Cristal_Eclipse_fg.webp",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "font": "Bai",
+            "scale": 1.0467,
+            "fadeBottom": true,
+            "centerY": 0.272,
+            "lineColon": false,
+            "autoColor": false
+        }
     },
     {
         "name": "Eclipse Wolf",

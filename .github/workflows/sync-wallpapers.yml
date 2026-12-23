@@ -38,7 +38,8 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
 
-      - name: Generate previews and update Walls.json
+      - name: Organize files, generate previews and update Walls.json
+        id: sync
         run: |
           if [ "${{ inputs.force_previews }}" = "true" ]; then
             python .github/scripts/sync_wallpapers.py --force-previews
@@ -57,3 +58,10 @@ jobs:
             git commit -m "chore: sync previews and Walls.json [skip ci]"
             git push
           fi
+
+      # Lo correcto ya quedó publicado; el rojo solo sirve para que GitHub avise de lo pendiente.
+      - name: Report files that need attention
+        if: steps.sync.outputs.pending != '0'
+        run: |
+          echo "::error::Hay ${{ steps.sync.outputs.pending }} aviso(s) por resolver. Mira el resumen de esta ejecución."
+          exit 1

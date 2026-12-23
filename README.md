@@ -70,6 +70,23 @@ Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
 ---
 
+## Si pegas un archivo en la carpeta equivocada
+
+La Action lo ordena por su nombre en cada `push`. Después haz `pull`, porque el cambio se hace en GitHub.
+
+| Archivo | A dónde va |
+| :--- | :--- |
+| `Nombre_bg` / `Nombre_fg` | `Depth/` |
+| `Nombre_Variant` | `Variants/` |
+| Videos | `Live/` |
+| Imagen sin sufijo dentro de `Live/` | Raíz |
+
+- **Nunca reemplaza un archivo.** Si el destino ya está ocupado, deja los dos y avisa.
+- **Si no está segura, no lo mueve y avisa.** También avisa si las capas están intercambiadas, si `_fg` no es transparente, si los tamaños no coinciden, si el nombre es casi igual al de otro fondo o si el formato no se usa.
+- **Action en rojo** = lo correcto ya se publicó, pero queda algo por resolver. Abre la ejecución y mira *Por resolver a mano*.
+
+---
+
 ## Qué NO debes tocar manualmente
 
 - **`Preview/`** — Todas las miniaturas se generan en formato webp ligero
