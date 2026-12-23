@@ -6,7 +6,8 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Crimson_Drift.webp",
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_fg.webp",
-        "downloadable": true
+        "downloadable": true,
+        "parallaxLayers": false
     },
     {
         "name": "Cristal Eclipse",
