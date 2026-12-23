@@ -7,7 +7,22 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_fg.webp",
         "downloadable": true,
-        "parallaxLayers": false
+        "parallaxLayers": false,
+        "depthDefault": {
+            "font": "Bai",
+            "scale": 0.9448,
+            "centerY": 0.4111,
+            "mode": "Stairs",
+            "stairsVariant": 1,
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 6,
+            "beforeRows": {
+                "scale": 1.45,
+                "centerX": 0.5,
+                "centerY": 0.38772613
+            }
+        }
     },
     {
         "name": "Cristal Eclipse",
@@ -18,12 +33,23 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Cristal_Eclipse_fg.webp",
         "downloadable": true,
         "depthDefault": {
-            "font": "Bai",
-            "scale": 1.0467,
-            "fadeBottom": true,
-            "centerY": 0.272,
-            "lineColon": false,
-            "autoColor": false
+            "scale": 1.3197,
+            "centerY": 0.2725,
+            "mode": "Silhouette",
+            "silhouette": [
+                3.056,
+                1.82,
+                1.245,
+                2.223
+            ],
+            "autoColor": false,
+            "duoColor": true,
+            "duoVariant": 2,
+            "beforeRows": {
+                "scale": 1.0467,
+                "centerX": 0.5,
+                "centerY": 0.272
+            }
         }
     },
     {
