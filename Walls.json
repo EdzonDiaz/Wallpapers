@@ -1,5 +1,14 @@
 [
     {
+        "name": "Crimson Drift",
+        "author": "",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crimson_Drift.jpeg",
+        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Crimson_Drift.webp",
+        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_bg.jpg",
+        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_fg.webp",
+        "downloadable": true
+    },
+    {
         "name": "Cristal Eclipse",
         "author": "",
         "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Cristal_Eclipse.jpeg",
