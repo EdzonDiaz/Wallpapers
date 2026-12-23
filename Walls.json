@@ -179,7 +179,6 @@
         "downloadable": true,
         "depthDefault": {
             "font": "Moirai",
-            "fontWeight": 2,
             "scale": 0.9429098,
             "fadeBottom": true,
             "centerY": 0.2080709,
