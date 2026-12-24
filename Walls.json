@@ -34,7 +34,7 @@
             "scale": 0.9363,
             "centerY": 0.3014,
             "fadeBottom": true,
-            "color": "Duo2",
+            "color": "DuoNeutral",
             "beforeRows": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.1764}
         }
     },
@@ -72,7 +72,7 @@
             "silhouette": [2.0, 2.0, 2.0, 2.0],
             "scale": 0.9956,
             "centerY": 0.5483,
-            "color": "Duo4",
+            "color": "DuoSides",
             "beforeRows": {"scale": 1.0328, "centerX": 0.5, "centerY": 0.2043}
         }
     },
@@ -95,7 +95,7 @@
             "centerX": 0.675,
             "centerY": 0.3285,
             "fadeBottom": true,
-            "color": "Duo7"
+            "color": "DuoTonesInverted"
         }
     },
     {
@@ -134,7 +134,7 @@
             "scale": 1.2155,
             "centerY": 0.274,
             "showDate": true,
-            "color": "Duo6",
+            "color": "DuoTones",
             "beforeRows": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2498}
         }
     },
@@ -170,7 +170,7 @@
         "depthDefault": {
             "mode": "Stacked",
             "centerY": 0.3634,
-            "color": "Duo7"
+            "color": "DuoTonesInverted"
         }
     },
     {
@@ -222,7 +222,7 @@
         "depthDefault": {
             "font": "Gothic",
             "centerY": 0.2524,
-            "color": "Duo6"
+            "color": "DuoTones"
         }
     },
     {

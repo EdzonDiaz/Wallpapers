@@ -58,7 +58,7 @@ Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
   "scale": 1.2943,
   "centerX": 0.6743,
   "centerY": 0.3376,
-  "color": "Duo7"
+  "color": "DuoTonesInverted"
 }
 ```
 
@@ -68,8 +68,13 @@ El color va en una sola propiedad, `"color"`:
 |---|---|
 | Sin `"color"` | Automático |
 | `"AutoLit"` | Automático con la luz del fondo |
-| `"Duo0"` a `"Duo7"` | Dúo (dos colores) |
+| `"DuoDominant"` | Dúo: los dos colores principales del fondo |
+| `"DuoNeutral"` | Dúo: blanco (negro en fondos claros) y el color principal |
+| `"DuoSides"` | Dúo: el color de la izquierda y el de la derecha |
+| `"DuoTones"` | Dúo: dos tonos del mismo color |
 | `"#2DBCC9"` | Ese color fijo |
+
+Para invertir un Dúo, añade `Inverted` al final: `"DuoTonesInverted"`.
 
 ### 4. **Live Wallpaper** *(video vertical en bucle)*
 - Coloca su video `.mp4` o `.mov` dentro de `Live/` (mismo nombre del principal)
