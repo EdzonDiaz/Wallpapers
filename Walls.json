@@ -1,5 +1,16 @@
 [
     {
+        "name": "Desert Oasis",
+        "author": "",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Desert_Oasis.jpeg",
+        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Desert_Oasis.webp",
+        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_bg.jpg",
+        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_fg.webp",
+        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Desert_Oasis.mp4",
+        "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpeg",
+        "downloadable": true
+    },
+    {
         "name": "Crimson Drift",
         "author": "",
         "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crimson_Drift.jpeg",
@@ -192,24 +203,6 @@
                 "centerX": 0.5,
                 "centerY": 0.2045
             }
-        }
-    },
-    {
-        "name": "Desert Oasis",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Desert_Oasis.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Desert_Oasis.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Desert_Oasis_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Desert_Oasis.mp4",
-        "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpg",
-        "downloadable": true,
-        "depthDefault": {
-            "centerY": 0.6131132,
-            "lineColon": false,
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 6
         }
     },
     {
