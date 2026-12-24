@@ -107,11 +107,29 @@ La Action lo ordena por su nombre en cada `push`. Después haz `pull`, porque el
 
 ---
 
+## Antes de subir un fondo negro
+
+Una imagen pegada sobre negro puede dejar un recuadro casi negro que apenas se ve en el ordenador, pero sí en una pantalla AMOLED. Para buscarlo, desde esta carpeta (necesita `ffmpeg`):
+
+```bash
+python3 .github/scripts/revisar_negro.py
+```
+
+Solo revisa, no cambia nada. Para llevar ese recuadro a negro puro sin tocar la figura, indica los archivos (`.jpg` o `.png`):
+
+```bash
+python3 .github/scripts/revisar_negro.py --corregir Nombre.jpg Depth/Nombre_bg.jpg
+```
+
+En los videos de `Live/` solo avisa: mira el primer fotograma y no los modifica.
+
+---
+
 ## Qué NO debes tocar manualmente
 
 - **`Preview/`** — Todas las miniaturas se generan en formato webp ligero
 - **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `parallaxLayers`, `depthDefault`). Esos campos sí puedes editarlos a mano.
-- **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`) y el workflow (`workflows/sync-wallpapers.yml`).
+- **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`), el revisor de negros (`scripts/revisar_negro.py`) y el workflow (`workflows/sync-wallpapers.yml`).
 
 ---
 
