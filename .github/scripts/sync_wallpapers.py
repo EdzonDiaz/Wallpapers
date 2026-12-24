@@ -610,6 +610,21 @@ def load_existing_entries(json_path: Path) -> list[dict]:
         return []
 
 
+def format_entries(entries: list[dict]) -> str:
+    """El catálogo como texto. Las listas y grupos de números de `depthDefault` van en una sola línea."""
+    content = json.dumps(entries, indent=4, ensure_ascii=False)
+    for entry in entries:
+        clock = entry.get("depthDefault")
+        if not isinstance(clock, dict):
+            continue
+        for key, value in clock.items():
+            if isinstance(value, (list, dict)):
+                field = json.dumps(key, ensure_ascii=False) + ": "
+                spread = json.dumps(value, indent=4, ensure_ascii=False).replace("\n", "\n" + " " * 12)
+                content = content.replace(field + spread, field + json.dumps(value, ensure_ascii=False))
+    return content + "\n"
+
+
 def extract_filename_from_url(url: str) -> str:
     if not url:
         return ""
@@ -709,7 +724,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         build_entry(name, prev) for name, prev in ordered_existing
     ]
 
-    new_json_content = json.dumps(final_entries, indent=4, ensure_ascii=False) + "\n"
+    new_json_content = format_entries(final_entries)
     if not json_path.exists() or json_path.read_text(encoding="utf-8") != new_json_content:
         json_path.write_text(new_json_content, encoding="utf-8")
 

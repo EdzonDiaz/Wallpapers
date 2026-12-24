@@ -12,19 +12,10 @@
             "scale": 1.2244,
             "centerY": 0.3877,
             "mode": "Interlaced",
-            "silhouette": [
-                2.7494035,
-                2.7494035,
-                2.7494035,
-                2.7494035
-            ],
+            "silhouette": [2.7494035, 2.7494035, 2.7494035, 2.7494035],
             "interlaceGap": 0.23286831,
             "litColor": true,
-            "beforeRows": {
-                "scale": 1.091425,
-                "centerX": 0.5,
-                "centerY": 0.36185735
-            }
+            "beforeRows": {"scale": 1.091425, "centerX": 0.5, "centerY": 0.36185735}
         }
     },
     {
@@ -41,21 +32,12 @@
             "centerY": 0.3014,
             "mode": "Sides",
             "sidesTall": true,
-            "silhouette": [
-                3.0551357,
-                3.0551357,
-                3.0551357,
-                3.0551357
-            ],
+            "silhouette": [3.0551357, 3.0551357, 3.0551357, 3.0551357],
             "silhouetteWeight": 2,
             "autoColor": false,
             "duoColor": true,
             "duoVariant": 2,
-            "beforeRows": {
-                "scale": 1.0467,
-                "centerX": 0.5,
-                "centerY": 0.17639817
-            }
+            "beforeRows": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.17639817}
         }
     },
     {
@@ -71,19 +53,10 @@
             "scale": 1.1815,
             "centerY": 0.4019,
             "mode": "Silhouette",
-            "silhouette": [
-                4.8629994,
-                1.5,
-                1.5,
-                4.8629994
-            ],
+            "silhouette": [4.8629994, 1.5, 1.5, 4.8629994],
             "showDate": true,
             "litColor": true,
-            "beforeRows": {
-                "scale": 1.45,
-                "centerX": 0.6992593,
-                "centerY": 0.2675076
-            }
+            "beforeRows": {"scale": 1.45, "centerX": 0.6992593, "centerY": 0.2675076}
         }
     },
     {
@@ -99,21 +72,12 @@
             "scale": 0.9956,
             "centerY": 0.5483,
             "mode": "Interlaced",
-            "silhouette": [
-                2.0,
-                2.0,
-                2.0,
-                2.0
-            ],
+            "silhouette": [2.0, 2.0, 2.0, 2.0],
             "interlaceGap": 0.79034597,
             "autoColor": false,
             "duoColor": true,
             "duoVariant": 4,
-            "beforeRows": {
-                "scale": 1.0327522,
-                "centerX": 0.5,
-                "centerY": 0.20429276
-            }
+            "beforeRows": {"scale": 1.0327522, "centerX": 0.5, "centerY": 0.20429276}
         }
     },
     {
@@ -155,19 +119,10 @@
             "scale": 1.0562,
             "centerY": 0.3917,
             "mode": "Interlaced",
-            "silhouette": [
-                2.0,
-                2.0,
-                2.0,
-                2.0
-            ],
+            "silhouette": [2.0, 2.0, 2.0, 2.0],
             "interlaceGap": 0.1771596,
             "litColor": true,
-            "beforeRows": {
-                "scale": 1.6863015,
-                "centerX": 0.56777775,
-                "centerY": 0.33044958
-            }
+            "beforeRows": {"scale": 1.6863015, "centerX": 0.56777775, "centerY": 0.33044958}
         }
     },
     {
@@ -183,21 +138,12 @@
             "scale": 1.2155,
             "centerY": 0.274,
             "mode": "Silhouette",
-            "silhouette": [
-                2.0990014,
-                1.653,
-                1.593,
-                2.0790017
-            ],
+            "silhouette": [2.0990014, 1.653, 1.593, 2.0790017],
             "showDate": true,
             "autoColor": false,
             "duoColor": true,
             "duoVariant": 6,
-            "beforeRows": {
-                "scale": 1.45,
-                "centerX": 0.5,
-                "centerY": 0.24979752
-            }
+            "beforeRows": {"scale": 1.45, "centerX": 0.5, "centerY": 0.24979752}
         }
     },
     {
@@ -215,17 +161,8 @@
             "mode": "Sides",
             "sidesGap": 0.14,
             "sidesTall": true,
-            "silhouette": [
-                2.4995334,
-                2.4995334,
-                2.4995334,
-                2.4995334
-            ],
-            "beforeRows": {
-                "scale": 1.45,
-                "centerX": 0.5,
-                "centerY": 0.2045
-            }
+            "silhouette": [2.4995334, 2.4995334, 2.4995334, 2.4995334],
+            "beforeRows": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2045}
         }
     },
     {
