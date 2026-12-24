@@ -9,13 +9,13 @@
         "downloadable": true,
         "parallaxLayers": false,
         "depthDefault": {
+            "mode": "Interlaced",
+            "interlaceGap": 0.2329,
+            "silhouette": [2.7494, 2.7494, 2.7494, 2.7494],
             "scale": 1.2244,
             "centerY": 0.3877,
-            "mode": "Interlaced",
-            "silhouette": [2.7494035, 2.7494035, 2.7494035, 2.7494035],
-            "interlaceGap": 0.23286831,
-            "litColor": true,
-            "beforeRows": {"scale": 1.091425, "centerX": 0.5, "centerY": 0.36185735}
+            "color": "Lit",
+            "beforeRows": {"scale": 1.0914, "centerX": 0.5, "centerY": 0.3619}
         }
     },
     {
@@ -27,17 +27,15 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Cristal_Eclipse_fg.webp",
         "downloadable": true,
         "depthDefault": {
-            "scale": 0.9363,
-            "fadeBottom": true,
-            "centerY": 0.3014,
             "mode": "Sides",
             "sidesTall": true,
-            "silhouette": [3.0551357, 3.0551357, 3.0551357, 3.0551357],
+            "silhouette": [3.0551, 3.0551, 3.0551, 3.0551],
             "silhouetteWeight": 2,
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 2,
-            "beforeRows": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.17639817}
+            "scale": 0.9363,
+            "centerY": 0.3014,
+            "fadeBottom": true,
+            "color": "Duo2",
+            "beforeRows": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.1764}
         }
     },
     {
@@ -50,13 +48,13 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Wolf.mp4",
         "downloadable": true,
         "depthDefault": {
+            "mode": "Silhouette",
+            "silhouette": [4.863, 1.5, 1.5, 4.863],
             "scale": 1.1815,
             "centerY": 0.4019,
-            "mode": "Silhouette",
-            "silhouette": [4.8629994, 1.5, 1.5, 4.8629994],
             "showDate": true,
-            "litColor": true,
-            "beforeRows": {"scale": 1.45, "centerX": 0.6992593, "centerY": 0.2675076}
+            "color": "Lit",
+            "beforeRows": {"scale": 1.45, "centerX": 0.6993, "centerY": 0.2675}
         }
     },
     {
@@ -69,15 +67,13 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Deer.mp4",
         "downloadable": true,
         "depthDefault": {
+            "mode": "Interlaced",
+            "interlaceGap": 0.7903,
+            "silhouette": [2.0, 2.0, 2.0, 2.0],
             "scale": 0.9956,
             "centerY": 0.5483,
-            "mode": "Interlaced",
-            "silhouette": [2.0, 2.0, 2.0, 2.0],
-            "interlaceGap": 0.79034597,
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 4,
-            "beforeRows": {"scale": 1.0327522, "centerX": 0.5, "centerY": 0.20429276}
+            "color": "Duo4",
+            "beforeRows": {"scale": 1.0328, "centerX": 0.5, "centerY": 0.2043}
         }
     },
     {
@@ -92,16 +88,14 @@
         "downloadable": true,
         "parallaxLayers": false,
         "depthDefault": {
+            "mode": "Stacked",
             "font": "Cyber",
+            "spacing": -0.1169,
             "scale": 1.2943,
-            "fadeBottom": true,
             "centerX": 0.675,
             "centerY": 0.3285,
-            "mode": "Stacked",
-            "spacing": -0.1169,
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 7
+            "fadeBottom": true,
+            "color": "Duo7"
         }
     },
     {
@@ -116,13 +110,13 @@
         "downloadable": true,
         "parallaxLayers": false,
         "depthDefault": {
+            "mode": "Interlaced",
+            "interlaceGap": 0.1772,
+            "silhouette": [2.0, 2.0, 2.0, 2.0],
             "scale": 1.0562,
             "centerY": 0.3917,
-            "mode": "Interlaced",
-            "silhouette": [2.0, 2.0, 2.0, 2.0],
-            "interlaceGap": 0.1771596,
-            "litColor": true,
-            "beforeRows": {"scale": 1.6863015, "centerX": 0.56777775, "centerY": 0.33044958}
+            "color": "Lit",
+            "beforeRows": {"scale": 1.6863, "centerX": 0.5678, "centerY": 0.3304}
         }
     },
     {
@@ -135,15 +129,13 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Susanoo_Void.mp4",
         "downloadable": true,
         "depthDefault": {
+            "mode": "Silhouette",
+            "silhouette": [2.099, 1.653, 1.593, 2.079],
             "scale": 1.2155,
             "centerY": 0.274,
-            "mode": "Silhouette",
-            "silhouette": [2.0990014, 1.653, 1.593, 2.0790017],
             "showDate": true,
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 6,
-            "beforeRows": {"scale": 1.45, "centerX": 0.5, "centerY": 0.24979752}
+            "color": "Duo6",
+            "beforeRows": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2498}
         }
     },
     {
@@ -156,12 +148,12 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Kurama_Glow.mp4",
         "downloadable": true,
         "depthDefault": {
+            "mode": "Sides",
+            "sidesTall": true,
+            "sidesGap": 0.14,
+            "silhouette": [2.4995, 2.4995, 2.4995, 2.4995],
             "scale": 1.0177,
             "centerY": 0.3051,
-            "mode": "Sides",
-            "sidesGap": 0.14,
-            "sidesTall": true,
-            "silhouette": [2.4995334, 2.4995334, 2.4995334, 2.4995334],
             "beforeRows": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2045}
         }
     },
@@ -176,11 +168,9 @@
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpeg",
         "downloadable": true,
         "depthDefault": {
-            "centerY": 0.3634,
             "mode": "Stacked",
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 7
+            "centerY": 0.3634,
+            "color": "Duo7"
         }
     },
     {
@@ -194,12 +184,12 @@
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Mount_Paozu_Variant.jpg",
         "downloadable": true,
         "depthDefault": {
-            "opacity": 0.694,
-            "fadeBottom": true,
-            "centerY": 0.226,
             "mode": "BigHour",
             "bigHourMinutesBottom": true,
-            "showDate": true
+            "centerY": 0.226,
+            "showDate": true,
+            "opacity": 0.694,
+            "fadeBottom": true
         }
     },
     {
@@ -212,13 +202,12 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Sage_Jade.mp4",
         "downloadable": true,
         "depthDefault": {
+            "lineColon": false,
             "font": "Moirai",
+            "spacing": 0.45,
             "scale": 0.9429,
             "centerY": 0.2233,
-            "lineColon": false,
-            "spacing": 0.45,
-            "autoColor": false,
-            "colorArgb": -13779767
+            "color": "#2DBCC9"
         }
     },
     {
@@ -233,9 +222,7 @@
         "depthDefault": {
             "font": "Gothic",
             "centerY": 0.2524,
-            "autoColor": false,
-            "duoColor": true,
-            "duoVariant": 6
+            "color": "Duo6"
         }
     },
     {

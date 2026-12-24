@@ -53,16 +53,23 @@ Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
 ```json
 "depthDefault": {
+  "mode": "Stacked",
   "font": "Cyber",
   "scale": 1.2943,
   "centerX": 0.6743,
   "centerY": 0.3376,
-  "mode": "Stacked",
-  "autoColor": false,
-  "duoColor": true,
-  "duoVariant": 7
+  "color": "Duo7"
 }
 ```
+
+El color va en una sola propiedad, `"color"`:
+
+| Valor | Color del reloj |
+|---|---|
+| Sin `"color"` | Automático |
+| `"Lit"` | Automático con la luz del fondo |
+| `"Duo0"` a `"Duo7"` | Dúo (dos colores) |
+| `"#2DBCC9"` | Ese color fijo |
 
 ### 4. **Live Wallpaper** *(video vertical en bucle)*
 - Coloca su video `.mp4` o `.mov` dentro de `Live/` (mismo nombre del principal)
