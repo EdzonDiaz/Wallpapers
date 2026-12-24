@@ -1,5 +1,14 @@
 [
     {
+        "name": "Dark Cub",
+        "author": "",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Cub.jpeg",
+        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Dark_Cub.webp",
+        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_bg.jpg",
+        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_fg.webp",
+        "downloadable": true
+    },
+    {
         "name": "Crimson Drift",
         "author": "",
         "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crimson_Drift.jpeg",
