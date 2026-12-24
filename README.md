@@ -67,7 +67,7 @@ El color va en una sola propiedad, `"color"`:
 | Valor | Color del reloj |
 |---|---|
 | Sin `"color"` | Automático |
-| `"Lit"` | Automático con la luz del fondo |
+| `"AutoLit"` | Automático con la luz del fondo |
 | `"Duo0"` a `"Duo7"` | Dúo (dos colores) |
 | `"#2DBCC9"` | Ese color fijo |
 
