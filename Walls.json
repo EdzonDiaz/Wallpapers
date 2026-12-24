@@ -62,12 +62,17 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Wolf.mp4",
         "downloadable": true,
         "depthDefault": {
-            "font": "Wire",
-            "scale": 1.273842,
-            "centerY": 0.5345813,
+            "scale": 1.2244,
+            "centerY": 0.4176,
             "mode": "Sides",
-            "lineColon": false,
-            "sidesGap": 0.28752315,
+            "sidesGap": 0.2,
+            "sidesTall": true,
+            "silhouette": [
+                3.75,
+                3.75,
+                3.75,
+                3.75
+            ],
             "showDate": true,
             "autoColor": false,
             "duoColor": true,
@@ -170,11 +175,18 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Kurama_Glow.mp4",
         "downloadable": true,
         "depthDefault": {
-            "scale": 0.96267414,
-            "centerY": 0.37112853,
+            "scale": 1.0084,
+            "centerX": 0.55,
+            "centerY": 0.2251,
             "mode": "Sides",
-            "lineColon": false,
-            "sidesGap": 0.25533274,
+            "sidesGap": 0.18,
+            "sidesTall": true,
+            "silhouette": [
+                2.25,
+                2.25,
+                2.25,
+                2.25
+            ],
             "beforeRows": {
                 "scale": 1.45,
                 "centerX": 0.5,
