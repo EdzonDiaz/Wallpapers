@@ -266,6 +266,48 @@ def preview_name_for(wallpaper: Path) -> str:
     return f"{wallpaper.stem}.webp"
 
 
+def last_change(repo_root: Path, path: Path) -> float:
+    """Cuándo cambió el archivo por última vez según git. Sin subir todavía, cuenta como recién cambiado."""
+
+    def git(*args: str) -> str:
+        command = ["git", "-C", str(repo_root), *args, "--", path.relative_to(repo_root).as_posix()]
+        return subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
+
+    if git("status", "--porcelain"):
+        return float("inf")
+    return float(git("log", "-1", "--format=%ct") or "inf")
+
+
+def preview_is_stale(repo_root: Path, wall: Path, preview: Path) -> bool:
+    """¿Se reemplazó la imagen después de hacer su miniatura?"""
+    try:
+        return last_change(repo_root, wall) > last_change(repo_root, preview)
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
+def drop_repeated_wallpapers(wallpapers: list[Path], listed: set[str]) -> list[Path]:
+    """
+    Con dos imágenes del mismo fondo (`Nombre.jpg` y `Nombre.jpeg`) solo se publica una, la que ya estaba en el
+    catálogo, y se avisa: suele ser la versión nueva subida sin borrar la anterior.
+    """
+    by_stem: dict[str, list[Path]] = {}
+    for wall in wallpapers:
+        by_stem.setdefault(wall.stem, []).append(wall)
+    dropped: set[Path] = set()
+    for same in by_stem.values():
+        if len(same) == 1:
+            continue
+        kept = next((wall for wall in same if wall.name in listed), same[0])
+        extra = [wall for wall in same if wall != kept]
+        dropped.update(extra)
+        warn(
+            f"Hay más de una imagen de '{kept.stem}': se publica '{kept.name}' y se ignora "
+            f"{', '.join(repr(wall.name) for wall in extra)}. Borra la que ya no quieras."
+        )
+    return [wall for wall in wallpapers if wall not in dropped]
+
+
 def generate_preview_pillow(src: Path, dst: Path) -> None:
     with Image.open(src) as img:
         img = ImageOps.exif_transpose(img)
@@ -582,17 +624,19 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
     organize_misplaced_files(repo_root)
     renamed_count = sanitize_wallpaper_filenames(repo_root)
     depth_pairs, converted_depth, composed_depth = sync_depth_layers(repo_root, repo_root / DEPTH_DIR_NAME)
-    wallpapers = list_root_wallpapers(repo_root)
+    existing_entries = [entry for entry in load_existing_entries(json_path) if isinstance(entry, dict)]
+    listed = {extract_filename_from_url(str(entry.get("url", ""))) for entry in existing_entries}
+    wallpapers = drop_repeated_wallpapers(list_root_wallpapers(repo_root), listed)
     wallpapers_by_name = {w.name: w for w in wallpapers}
     expected_previews: set[str] = set()
 
-    # 1. Generate missing (or forced) previews
+    # 1. Generate missing, outdated (or forced) previews
     created_previews = 0
     for wall in wallpapers:
         p_name = preview_name_for(wall)
         expected_previews.add(p_name)
         p_path = preview_dir / p_name
-        if force_previews or not p_path.exists():
+        if force_previews or not p_path.exists() or preview_is_stale(repo_root, wall, p_path):
             generate_preview(wall, p_path)
             created_previews += 1
 
@@ -614,24 +658,20 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
 
     # 3. Rebuild Walls.json preserving existing order & custom metadata
     base_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}"
-    existing_entries = load_existing_entries(json_path)
 
     ordered_existing: list[tuple[str, dict]] = []
     seen_names: set[str] = set()
 
+    # La misma imagen con otra extensión (`Nombre.jpg` → `Nombre.jpeg`) sigue siendo ese fondo: conserva sitio y datos.
+    name_by_stem = {w.stem: w.name for w in wallpapers}
+
     for entry in existing_entries:
-        if not isinstance(entry, dict):
-            continue
         filename = extract_filename_from_url(str(entry.get("url", "")))
-        if filename in wallpapers_by_name and filename not in seen_names:
-            seen_names.add(filename)
-            ordered_existing.append((filename, entry))
-        elif " " in filename:
-            stem, ext = os.path.splitext(filename)
-            clean_filename = f"{re.sub(r'\\s+', '_', stem).strip('_')}{ext.lower()}"
-            if clean_filename in wallpapers_by_name and clean_filename not in seen_names:
-                seen_names.add(clean_filename)
-                ordered_existing.append((clean_filename, entry))
+        clean_stem = re.sub(r"\s+", "_", os.path.splitext(filename)[0]).strip("_")
+        current = filename if filename in wallpapers_by_name else name_by_stem.get(clean_stem)
+        if current and current not in seen_names:
+            seen_names.add(current)
+            ordered_existing.append((current, entry))
 
     new_wallpapers = [w.name for w in wallpapers if w.name not in seen_names]
 

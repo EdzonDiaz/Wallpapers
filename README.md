@@ -70,6 +70,14 @@ Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
 ---
 
+## Reemplazar los archivos de un wallpaper
+
+- Usa **el mismo nombre** y borra el archivo anterior en el mismo `push`. La extensión puede cambiar (`.jpg` → `.jpeg`).
+- Conserva su lugar y su configuración en `Walls.json`, y su miniatura se vuelve a generar.
+- Si cambias el nombre, para el catálogo es un wallpaper nuevo: sube arriba y empieza sin configuración.
+
+---
+
 ## Si pegas un archivo en la carpeta equivocada
 
 La Action lo ordena por su nombre en cada `push`. Después haz `pull`, porque el cambio se hace en GitHub.
