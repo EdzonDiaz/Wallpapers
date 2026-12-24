@@ -239,11 +239,11 @@
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpeg",
         "downloadable": true,
         "depthDefault": {
-            "centerY": 0.5251,
+            "centerY": 0.3634,
             "mode": "Stacked",
             "autoColor": false,
             "duoColor": true,
-            "duoVariant": 6
+            "duoVariant": 7
         }
     },
     {
