@@ -22,6 +22,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # Suele tardar un minuto: si se atasca, se corta sola y no bloquea los siguientes push.
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,12 +37,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow & ensure ffmpeg
-        run: |
-          python -m pip install --quiet pillow
-          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          fi
+      - name: Install Pillow
+        run: python -m pip install --quiet pillow
 
       - name: Organize files, generate previews and update Walls.json
         id: sync
