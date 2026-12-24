@@ -53,7 +53,7 @@ Agrega el campo `"depthDefault"` y sus propiedades en `Walls.json`
 
 ```json
 "depthDefault": {
-  "mode": "Stacked",
+  "style": "Stacked",
   "font": "Cyber",
   "scale": 1.2943,
   "centerX": 0.6743,
