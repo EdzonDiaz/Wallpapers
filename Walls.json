@@ -28,21 +28,12 @@
         "parallaxLayers": false,
         "depthDefault": {
             "style": "Silhouette",
-            "digitHeights": [
-                2.6972,
-                2.2082,
-                1.7282,
-                1.8782
-            ],
+            "digitHeights": [2.6972, 2.2082, 1.7282, 1.8782],
             "scale": 1.3072,
             "centerY": 0.4065,
             "showDate": true,
             "color": "AutoLit",
-            "previousPlace": {
-                "scale": 1.0914,
-                "centerX": 0.5,
-                "centerY": 0.3619
-            }
+            "previousPlace": {"scale": 1.0914, "centerX": 0.5, "centerY": 0.3619}
         }
     },
     {
@@ -56,22 +47,13 @@
         "depthDefault": {
             "style": "Sides",
             "sidesTall": true,
-            "digitHeights": [
-                2.6853,
-                2.6853,
-                2.6853,
-                2.6853
-            ],
+            "digitHeights": [2.6853, 2.6853, 2.6853, 2.6853],
             "digitWeight": 2,
             "scale": 0.9363,
             "centerY": 0.3122,
             "fadeBottom": true,
             "color": "DuoNeutral",
-            "previousPlace": {
-                "scale": 1.0467,
-                "centerX": 0.5,
-                "centerY": 0.1764
-            }
+            "previousPlace": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.1764}
         }
     },
     {
@@ -85,21 +67,12 @@
         "downloadable": true,
         "depthDefault": {
             "style": "Silhouette",
-            "digitHeights": [
-                4.863,
-                1.5,
-                1.5,
-                4.863
-            ],
+            "digitHeights": [4.863, 1.5, 1.5, 4.863],
             "scale": 1.1815,
             "centerY": 0.4019,
             "showDate": true,
             "color": "AutoLit",
-            "previousPlace": {
-                "scale": 1.45,
-                "centerX": 0.6993,
-                "centerY": 0.2675
-            }
+            "previousPlace": {"scale": 1.45, "centerX": 0.6993, "centerY": 0.2675}
         }
     },
     {
@@ -160,11 +133,7 @@
             "font": "Cifralta",
             "centerY": 0.38,
             "color": "AutoLit",
-            "previousPlace": {
-                "scale": 1.6863,
-                "centerX": 0.5678,
-                "centerY": 0.3304
-            }
+            "previousPlace": {"scale": 1.6863, "centerX": 0.5678, "centerY": 0.3304}
         }
     },
     {
@@ -178,21 +147,12 @@
         "downloadable": true,
         "depthDefault": {
             "style": "Silhouette",
-            "digitHeights": [
-                2.006,
-                1.56,
-                1.5,
-                1.986
-            ],
+            "digitHeights": [2.006, 1.56, 1.5, 1.986],
             "scale": 1.2155,
             "centerY": 0.2627,
             "showDate": true,
             "color": "DuoTones",
-            "previousPlace": {
-                "scale": 1.45,
-                "centerX": 0.5,
-                "centerY": 0.2498
-            }
+            "previousPlace": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2498}
         }
     },
     {
