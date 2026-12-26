@@ -8,14 +8,13 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_fg.webp",
         "downloadable": true,
         "depthDefault": {
-            "style": "Interlaced",
-            "interlaceGap": 0.1981,
-            "digitHeights": [1.6602, 1.6602, 1.6602, 1.6602],
-            "digitFont": "Barlow",
-            "scale": 1.3193,
-            "centerY": 0.3138,
-            "color": "AutoLit",
-            "previousPlace": {"scale": 1.2631, "centerX": 0.5, "centerY": 0.2648, "fontStretch": 1.7046}
+            "style": "BigHour",
+            "bigHourMinutesStacked": true,
+            "font": "Bai",
+            "scale": 1.2631,
+            "centerY": 0.2953,
+            "fontStretch": 1.3177,
+            "color": "AutoLit"
         }
     },
     {
@@ -28,11 +27,11 @@
         "downloadable": true,
         "parallaxLayers": false,
         "depthDefault": {
-            "style": "Interlaced",
-            "interlaceGap": 0.2329,
-            "digitHeights": [2.7494, 2.7494, 2.7494, 2.7494],
-            "scale": 1.2244,
-            "centerY": 0.3877,
+            "style": "Silhouette",
+            "digitHeights": [2.6972, 2.2082, 1.7282, 1.8782],
+            "scale": 1.3072,
+            "centerY": 0.4065,
+            "showDate": true,
             "color": "AutoLit",
             "previousPlace": {"scale": 1.0914, "centerX": 0.5, "centerY": 0.3619}
         }
@@ -48,10 +47,10 @@
         "depthDefault": {
             "style": "Sides",
             "sidesTall": true,
-            "digitHeights": [3.0551, 3.0551, 3.0551, 3.0551],
+            "digitHeights": [2.6853, 2.6853, 2.6853, 2.6853],
             "digitWeight": 2,
             "scale": 0.9363,
-            "centerY": 0.3014,
+            "centerY": 0.3122,
             "fadeBottom": true,
             "color": "DuoNeutral",
             "previousPlace": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.1764}
@@ -89,6 +88,7 @@
             "style": "Interlaced",
             "interlaceGap": 0.7903,
             "digitHeights": [2.0, 2.0, 2.0, 2.0],
+            "digitFont": "Trace",
             "scale": 0.9956,
             "centerY": 0.5483,
             "color": "DuoSides",
@@ -129,11 +129,10 @@
         "downloadable": true,
         "parallaxLayers": false,
         "depthDefault": {
-            "style": "Interlaced",
-            "interlaceGap": 0.1772,
-            "digitHeights": [2.0, 2.0, 2.0, 2.0],
-            "scale": 1.0562,
-            "centerY": 0.3917,
+            "style": "Stairs",
+            "font": "Cifralta",
+            "centerY": 0.38,
+            "showDate": true,
             "color": "AutoLit",
             "previousPlace": {"scale": 1.6863, "centerX": 0.5678, "centerY": 0.3304}
         }
@@ -149,9 +148,9 @@
         "downloadable": true,
         "depthDefault": {
             "style": "Silhouette",
-            "digitHeights": [2.099, 1.653, 1.593, 2.079],
+            "digitHeights": [2.006, 1.56, 1.5, 1.986],
             "scale": 1.2155,
-            "centerY": 0.274,
+            "centerY": 0.2627,
             "showDate": true,
             "color": "DuoTones",
             "previousPlace": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2498}
@@ -167,13 +166,9 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Kurama_Glow.mp4",
         "downloadable": true,
         "depthDefault": {
-            "style": "Sides",
-            "sidesTall": true,
-            "sidesGap": 0.14,
-            "digitHeights": [2.4995, 2.4995, 2.4995, 2.4995],
-            "scale": 1.0177,
-            "centerY": 0.3051,
-            "previousPlace": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2045}
+            "lineColon": false,
+            "scale": 0.9697,
+            "centerY": 0.2984
         }
     },
     {
@@ -188,7 +183,9 @@
         "downloadable": true,
         "depthDefault": {
             "style": "Stacked",
-            "centerY": 0.3634,
+            "centerY": 0.3502,
+            "showDate": true,
+            "fadeBottom": true,
             "color": "DuoTonesInverted"
         }
     },
@@ -205,7 +202,9 @@
         "depthDefault": {
             "style": "BigHour",
             "bigHourMinutesBottom": true,
-            "centerY": 0.226,
+            "font": "Mochiy",
+            "scale": 1.1754,
+            "centerY": 0.2312,
             "showDate": true,
             "opacity": 0.694,
             "fadeBottom": true
@@ -221,12 +220,11 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Sage_Jade.mp4",
         "downloadable": true,
         "depthDefault": {
-            "lineColon": false,
             "font": "Moirai",
             "spacing": 0.45,
             "scale": 0.9429,
-            "centerY": 0.2233,
-            "color": "#2DBCC9"
+            "centerY": 0.2207,
+            "color": "DuoTones"
         }
     },
     {
@@ -240,6 +238,7 @@
         "downloadable": true,
         "depthDefault": {
             "font": "Gothic",
+            "scale": 1.2963,
             "centerY": 0.2524,
             "color": "DuoTones"
         }
