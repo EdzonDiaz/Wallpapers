@@ -6,7 +6,17 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Dark_Cub.webp",
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_fg.webp",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "style": "Interlaced",
+            "interlaceGap": 0.1981,
+            "digitHeights": [1.6602, 1.6602, 1.6602, 1.6602],
+            "digitFont": "Barlow",
+            "scale": 1.3193,
+            "centerY": 0.3138,
+            "color": "AutoLit",
+            "previousPlace": {"scale": 1.2631, "centerX": 0.5, "centerY": 0.2648, "fontStretch": 1.7046}
+        }
     },
     {
         "name": "Crimson Drift",
