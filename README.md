@@ -36,10 +36,10 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
    - Capa 2: Objeto frontal transparente (mismo nombre + `_fg`)
 * Al hacer `commit` y `push` se agregará automáticamente en `Walls.json` como `"backgroundUrl"` y `"foregroundUrl"`
 
-- Si deseas usar las 2 capas solo en **Depth** *(y no en Parallax)* agrega a su entrada en `Walls.json` esto:
+- Si las 2 capas se descuadran al separarse *(por ejemplo, un coche sobre su carretera)*, agrega a su entrada en `Walls.json` esto. Con **Movimiento** solo se moverá el reloj, y las capas se quedarán quietas:
 
 ```json
-"parallaxLayers": false
+"movingLayers": false
 ```
 
 
@@ -128,7 +128,7 @@ En los videos de `Live/` solo avisa: mira el primer fotograma y no los modifica.
 ## Qué NO debes tocar manualmente
 
 - **`Preview/`** — Todas las miniaturas se generan en formato webp ligero
-- **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `parallaxLayers`, `depthDefault`). Esos campos sí puedes editarlos a mano.
+- **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `movingLayers`, `depthDefault`). Esos campos sí puedes editarlos a mano.
 - **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`), el revisor de negros (`scripts/revisar_negro.py`) y el workflow (`workflows/sync-wallpapers.yml`).
 
 ---

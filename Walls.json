@@ -25,7 +25,7 @@
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_fg.webp",
         "downloadable": true,
-        "parallaxLayers": false,
+        "movingLayers": false,
         "depthDefault": {
             "style": "Silhouette",
             "digitHeights": [2.6972, 2.2082, 1.7282, 1.8782],
@@ -105,7 +105,7 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/F8_Crimson.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/F8_Crimson_Variant.jpeg",
         "downloadable": true,
-        "parallaxLayers": false,
+        "movingLayers": false,
         "depthDefault": {
             "style": "Stacked",
             "font": "Cyber",
@@ -127,7 +127,7 @@
         "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/720S_Amber.mp4",
         "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/720S_Amber_Variant.jpeg",
         "downloadable": true,
-        "parallaxLayers": false,
+        "movingLayers": false,
         "depthDefault": {
             "style": "Stairs",
             "font": "Cifralta",
