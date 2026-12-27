@@ -88,7 +88,7 @@
             "style": "Interlaced",
             "interlaceGap": 0.7903,
             "digitHeights": [1.5833, 1.5833, 1.5833, 1.5833],
-            "digitFont": "Trace",
+            "digitFont": "CifraltaAlba",
             "scale": 1.052,
             "centerY": 0.5527,
             "color": "DuoSides",
