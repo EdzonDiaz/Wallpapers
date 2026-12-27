@@ -166,6 +166,7 @@
         "downloadable": true,
         "depthDefault": {
             "lineColon": false,
+            "font": "Barlow",
             "scale": 0.9697,
             "centerY": 0.2984
         }
@@ -182,6 +183,7 @@
         "downloadable": true,
         "depthDefault": {
             "style": "Stacked",
+            "font": "Barlow",
             "centerY": 0.3502,
             "showDate": true,
             "fadeBottom": true,
