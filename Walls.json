@@ -1,5 +1,14 @@
 [
     {
+        "name": "Dark Allure",
+        "author": "",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Allure.jpeg",
+        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Dark_Allure.webp",
+        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
+        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
+        "downloadable": true
+    },
+    {
         "name": "Silent Woods",
         "author": "",
         "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silent_Woods.jpeg",
