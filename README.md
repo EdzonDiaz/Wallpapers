@@ -127,7 +127,7 @@ En los videos de `Live/` solo avisa: mira el primer fotograma y no los modifica.
 
 ## Qué NO debes tocar manualmente
 
-- **`Preview/`** — Todas las miniaturas se generan en formato webp ligero
+- **`Preview/`** — Se genera sola, en webp ligero. La app la usa en la lista y al abrir el fondo; la imagen original solo se descarga al aplicarlo.
 - **`Walls.json`** — Se regenera en cada `push` conservando el orden y los metadatos personalizados (`name`, `author`, `collections`, `downloadable`, `movingLayers`, `depthDefault`). Esos campos sí puedes editarlos a mano.
 - **`.github/`** — Contiene el script de sincronización (`scripts/sync_wallpapers.py`), el revisor de negros (`scripts/revisar_negro.py`) y el workflow (`workflows/sync-wallpapers.yml`).
 

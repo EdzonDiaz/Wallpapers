@@ -28,8 +28,9 @@ DEPTH_DIR_NAME = "Depth"
 LIVE_DIR_NAME = "Live"
 VARIANTS_DIR_NAME = "Variants"
 JSON_FILE_NAME = "Walls.json"
-PREVIEW_MAX_WIDTH = 600
-PREVIEW_WEBP_QUALITY = 80
+# La app usa la misma imagen en la lista y a pantalla completa: nítida, pero varias veces más ligera que la original.
+PREVIEW_MAX_WIDTH = 1440
+PREVIEW_WEBP_QUALITY = 88
 DEPTH_BG_JPEG_QUALITY = 92
 DEPTH_FG_WEBP_QUALITY = 95
 ROOT_COMPOSED_JPEG_QUALITY = 95
@@ -278,8 +279,23 @@ def last_change(repo_root: Path, path: Path) -> float:
     return float(git("log", "-1", "--format=%ct") or "inf")
 
 
+def has_other_width(wall: Path, preview: Path) -> bool:
+    """¿La miniatura se hizo con otra medida? Pasa al cambiar PREVIEW_MAX_WIDTH."""
+    if not HAS_PILLOW:
+        return False
+    try:
+        with Image.open(wall) as original, Image.open(preview) as current:
+            # Una foto girada por EXIF tiene el ancho y el alto cambiados.
+            width = ImageOps.exif_transpose(original).width
+            return current.width != min(width, PREVIEW_MAX_WIDTH)
+    except OSError:
+        return False
+
+
 def preview_is_stale(repo_root: Path, wall: Path, preview: Path) -> bool:
-    """¿Se reemplazó la imagen después de hacer su miniatura?"""
+    """¿Se reemplazó la imagen después de hacer su miniatura, o se hizo con otra medida?"""
+    if has_other_width(wall, preview):
+        return True
     try:
         return last_change(repo_root, wall) > last_change(repo_root, preview)
     except (OSError, subprocess.CalledProcessError):
