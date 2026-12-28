@@ -6,7 +6,14 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Silent_Woods.webp",
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Woods_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Woods_fg.webp",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "style": "Stacked",
+            "scale": 1.5615,
+            "centerY": 0.4461,
+            "showDate": true,
+            "fadeBottom": true
+        }
     },
     {
         "name": "Dark Cub",
