@@ -6,7 +6,14 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Dark_Allure.webp",
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "lineColon": false,
+            "centerY": 0.2016,
+            "opacity": 0.6796,
+            "fadeBottom": true,
+            "color": "DuoTones"
+        }
     },
     {
         "name": "Silent Woods",
