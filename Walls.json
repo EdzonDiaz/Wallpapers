@@ -499,7 +499,15 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/873765dfc96aae239eb0e6e55651a18f9f1efbed/Preview/Autumn_Leaf.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Autumn_Leaf_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Autumn_Leaf_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Stacked",
+      "minutesInFront": true,
+      "font": "Bai",
+      "centerY": 0.4572,
+      "fontStretch": 1.0576,
+      "color": "DuoTonesInverted"
+    }
   },
   {
     "name": "Red Edge",
