@@ -495,8 +495,10 @@
   {
     "name": "Autumn Leaf",
     "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Autumn_Leaf.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Autumn_Leaf.webp",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Autumn_Leaf.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Autumn_Leaf.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Autumn_Leaf_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Autumn_Leaf_fg.webp",
     "downloadable": true
   },
   {
