@@ -399,8 +399,10 @@
   {
     "name": "Neon Duo",
     "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Duo.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Duo.webp",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Duo.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Neon_Duo.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Neon_Duo_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Neon_Duo_fg.webp",
     "downloadable": true
   },
   {
