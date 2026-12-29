@@ -279,8 +279,10 @@
     {
         "name": "Black Moon",
         "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Black_Moon.jpg",
+        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Black_Moon.jpeg",
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Black_Moon.webp",
+        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_bg.jpg",
+        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_fg.webp",
         "downloadable": true
     },
     {
