@@ -384,9 +384,9 @@
       "lineColon": false,
       "font": "TallOutline",
       "fontWeight": 2,
-      "scale": 1.1315,
-      "centerY": 0.5121,
-      "fontStretch": 1.3695,
+      "scale": 1.0411,
+      "centerY": 0.5096,
+      "fontStretch": 1.3022,
       "opacity": 0.6548,
       "fadeBottom": true,
       "color": "AutoLit"
@@ -448,7 +448,18 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bfe97ff3770a23e0a68f438175a76cce437b59d1/Preview/Red_Supercar.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Red_Supercar_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Red_Supercar_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "movingLayers": false,
+    "depthDefault": {
+      "style": "BigHour",
+      "spacing": 0.1385,
+      "scale": 1.6686,
+      "centerX": 0.4054,
+      "centerY": 0.3408,
+      "fontStretch": 1.2234,
+      "fadeBottom": true,
+      "color": "#FFFFFF"
+    }
   },
   {
     "name": "Autumn Leaf",
