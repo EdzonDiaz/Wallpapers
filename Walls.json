@@ -6,7 +6,36 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Golden_Blade.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Golden_Blade_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Golden_Blade_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Interlaced",
+      "interlaceGap": 1.0,
+      "digitHeights": [1.9022, 1.9022, 1.9022, 1.9022],
+      "scale": 1.0461,
+      "centerY": 0.5844,
+      "fadeBottom": true,
+      "color": "AutoLit",
+      "previousPlace": { "scale": 1.122, "centerX": 0.5, "centerY": 0.2036 }
+    }
+  },
+  {
+    "name": "Dark Allure",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Allure.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Allure.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Dark_Allure.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "lineColon": false,
+      "spacing": 0.2665,
+      "centerY": 0.1924,
+      "fontStretch": 1.167,
+      "opacity": 0.7024,
+      "fadeBottom": true,
+      "color": "DuoTonesInverted"
+    }
   },
   {
     "name": "Deep Tide",
@@ -27,25 +56,6 @@
       "centerY": 0.3433,
       "fadeBottom": true,
       "color": "AutoLit"
-    }
-  },
-  {
-    "name": "Dark Allure",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Allure.jpeg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Allure.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Dark_Allure.mp4",
-    "downloadable": true,
-    "depthDefault": {
-      "lineColon": false,
-      "spacing": 0.2665,
-      "centerY": 0.1924,
-      "fontStretch": 1.167,
-      "opacity": 0.7024,
-      "fadeBottom": true,
-      "color": "DuoTonesInverted"
     }
   },
   {
