@@ -13,7 +13,8 @@
       "font": "CifraltaDuo",
       "fontWeight": 2,
       "spacing": 0.0547,
-      "centerY": 0.2878,
+      "scale": 2.3488,
+      "centerY": 0.3433,
       "fadeBottom": true,
       "color": "AutoLit"
     }
