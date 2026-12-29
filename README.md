@@ -87,6 +87,7 @@ Para invertir un Dúo, añade `Inverted` al final: `"DuoTonesInverted"`.
 - Usa **el mismo nombre** y borra el archivo anterior en el mismo `push`. La extensión puede cambiar (`.jpg` → `.jpeg`).
 - Conserva su lugar y su configuración en `Walls.json`, y su miniatura se vuelve a generar.
 - Si cambias el nombre, para el catálogo es un wallpaper nuevo: sube arriba y empieza sin configuración.
+- El enlace de lo reemplazado en `Walls.json` cambia solo (lleva la versión en lugar de `main`), así la app muestra la imagen nueva al recargar. Si reemplazas la imagen principal, en la app sale como "Nuevo" y su reloj vuelve al del catálogo.
 
 ---
 

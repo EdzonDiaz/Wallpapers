@@ -53,11 +53,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
+          before=$(git rev-parse HEAD)
+          save() {
+            git add -A
+            git diff --cached --quiet || git commit -m "$1"
+          }
+          save "chore: sync previews and Walls.json [skip ci]"
+          # Con lo anterior ya en git, los archivos reemplazados reciben su versión en el enlace de Walls.json.
+          GITHUB_STEP_SUMMARY= GITHUB_OUTPUT= python .github/scripts/sync_wallpapers.py > /dev/null
+          save "chore: version replaced files in Walls.json [skip ci]"
+          # Los dos se suben a la vez: nadie ve el catálogo a medias.
+          if [ "$before" = "$(git rev-parse HEAD)" ]; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync previews and Walls.json [skip ci]"
             git push
           fi
 

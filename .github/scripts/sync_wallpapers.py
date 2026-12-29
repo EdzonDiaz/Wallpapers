@@ -279,6 +279,37 @@ def last_change(repo_root: Path, path: Path) -> float:
     return float(git("log", "-1", "--format=%ct") or "inf")
 
 
+def replaced_versions(repo_root: Path) -> dict[str, str]:
+    """
+    Para cada archivo que se ha reemplazado, el commit de su versión actual. jsDelivr guarda hasta 12 horas lo que se pide
+    por la rama; con el commit en el enlace, la dirección es nueva y la imagen se ve al instante. Los que nunca cambiaron,
+    o tienen cambios sin subir a git, no salen: siguen con la rama.
+    """
+
+    def git(*args: str) -> str:
+        command = ["git", "-C", str(repo_root), "-c", "core.quotepath=off", *args]
+        return subprocess.run(command, capture_output=True, text=True, check=True).stdout
+
+    try:
+        history = git("log", "--no-renames", "--name-status", "--format=@%H")
+        dirty = {line[3:].strip('"') for line in git("status", "--porcelain", "--untracked-files=all").splitlines()}
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+
+    commit = ""
+    latest: dict[str, str] = {}
+    writes: dict[str, int] = {}
+    # Del más nuevo al más antiguo: el primero en el que aparece cada archivo es su versión actual.
+    for line in history.splitlines():
+        if line.startswith("@"):
+            commit = line[1:]
+        elif line.startswith(("A\t", "M\t")):
+            path = line[2:]
+            latest.setdefault(path, commit)
+            writes[path] = writes.get(path, 0) + 1
+    return {path: sha for path, sha in latest.items() if writes[path] > 1 and path not in dirty}
+
+
 def has_other_width(wall: Path, preview: Path) -> bool:
     """¿La miniatura se hizo con otra medida? Pasa al cambiar PREVIEW_MAX_WIDTH."""
     if not HAS_PILLOW:
@@ -688,7 +719,13 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
     variant_images = sync_variants(repo_root / VARIANTS_DIR_NAME, {w.stem for w in wallpapers})
 
     # 3. Rebuild Walls.json preserving existing order & custom metadata
-    base_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}"
+    repo_url = f"https://raw.githubusercontent.com/{repo_slug}"
+    versions = replaced_versions(repo_root)
+
+    def link(*parts: str) -> str:
+        ref = versions.get("/".join(parts), branch)
+        return "/".join([repo_url, ref, *(quote(part) for part in parts)])
+
 
     ordered_existing: list[tuple[str, dict]] = []
     seen_names: set[str] = set()
@@ -714,19 +751,19 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         result["author"] = previous.get("author", "") if previous else ""
         if previous and "collections" in previous:
             result["collections"] = previous["collections"]
-        result["url"] = f"{base_url}/{quote(filename)}"
-        result["thumbnail"] = f"{base_url}/{PREVIEW_DIR_NAME}/{quote(p_name)}"
+        result["url"] = link(filename)
+        result["thumbnail"] = link(PREVIEW_DIR_NAME, p_name)
         depth_pair = depth_pairs.get(wall.stem)
         if depth_pair:
             bg_name, fg_name = depth_pair
-            result["backgroundUrl"] = f"{base_url}/{DEPTH_DIR_NAME}/{quote(bg_name)}"
-            result["foregroundUrl"] = f"{base_url}/{DEPTH_DIR_NAME}/{quote(fg_name)}"
+            result["backgroundUrl"] = link(DEPTH_DIR_NAME, bg_name)
+            result["foregroundUrl"] = link(DEPTH_DIR_NAME, fg_name)
         live_name = live_videos.get(wall.stem)
         if live_name:
-            result["liveUrl"] = f"{base_url}/{LIVE_DIR_NAME}/{quote(live_name)}"
+            result["liveUrl"] = link(LIVE_DIR_NAME, live_name)
         variant_name = variant_images.get(wall.stem)
         if variant_name:
-            result["variantUrl"] = f"{base_url}/{VARIANTS_DIR_NAME}/{quote(variant_name)}"
+            result["variantUrl"] = link(VARIANTS_DIR_NAME, variant_name)
         result["downloadable"] = previous.get("downloadable", True) if previous else True
         if previous:
             for key, value in previous.items():
