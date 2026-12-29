@@ -15,7 +15,11 @@
       "centerY": 0.5844,
       "fadeBottom": true,
       "color": "AutoLit",
-      "previousPlace": { "scale": 1.122, "centerX": 0.5, "centerY": 0.2036 }
+      "previousPlace": {
+        "scale": 1.122,
+        "centerX": 0.5,
+        "centerY": 0.2036
+      }
     }
   },
   {
