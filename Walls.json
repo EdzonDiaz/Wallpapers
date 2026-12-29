@@ -170,7 +170,11 @@
       "scale": 1.3357,
       "centerY": 0.3994,
       "color": "AutoLit",
-      "previousPlace": { "scale": 1.1552, "centerX": 0.8246, "centerY": 0.362 }
+      "previousPlace": {
+        "scale": 1.1552,
+        "centerX": 0.8246,
+        "centerY": 0.362
+      }
     }
   },
   {
