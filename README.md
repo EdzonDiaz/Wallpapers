@@ -139,15 +139,24 @@ En los videos de `Live/` solo avisa: mira el primer fotograma y no los modifica.
 <details>
 <summary><strong>Live Wallpapers (Google Flow)</strong></summary>
 
-Configuración: relación **`9:16`**, modelo **`Omni 1.2 Flash`**, **`720p - 8s`**
+Configuración: relación **`9:16`**, el modelo **Omni Flash** más reciente, **`720p - 8s`**. Sirve para cualquier fondo: se pega tal cual, con la imagen adjunta. El formato y la duración se eligen en los controles de Flow. El video sale con audio; se quita al comprimirlo (`-an`):
+
+```bash
+ffmpeg -i original.mp4 -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart Nombre.mp4
+```
 
 ```text
-- Usa siempre la imagen adjunta como fotograma inicial (Start Frame) Y como fotograma final (End Frame) para bucle infinito continuo.
-- Formato vertical 9:16, duración 8 segundos, sin audio ni efectos de sonido.
+- Usa siempre la imagen adjunta como fotograma inicial (Start Frame) Y como fotograma final (End Frame) para bucle infinito continuo, sin saltos.
 - Cámara 100% fija en trípode (cero zoom, cero paneo, cero vibración).
-- Preserva al 100% el estilo artístico, nitidez, simetría y colores del original sin redibujar ni deformar.
-- Anima únicamente movimientos sutiles, lentos e hipnóticos (brillo/luz respirando en su lugar, parpadeo lento, pelaje/cintas/energía ondulando suavemente en onda continua).
-- Nunca agregues chispas, partículas flotantes, humo extra ni aros/ondas expandiéndose a menos que yo lo pida explícitamente.
+- Preserva al 100% el estilo artístico, nitidez, composición, encuadre y colores del original sin redibujar ni deformar. Las zonas negras siguen en negro puro.
+- Mira qué hay en la imagen y anima solo lo que se movería de forma natural, con movimientos sutiles, lentos e hipnóticos:
+  - Personas o personajes: un parpadeo lento, respiración apenas visible, cabello y ropa con brisa suave. Misma pose, mirada y expresión; boca cerrada.
+  - Animales y criaturas: respiración, parpadeo, pelaje o plumas ondulando suavemente.
+  - Vehículos y objetos: permanecen quietos; solo se mueven reflejos y luces sobre su superficie.
+  - Paisajes: agua, nubes, niebla o vegetación que ya estén en la imagen, fluyendo despacio.
+  - Arte abstracto o minimalista: luz y brillo que respiran en su lugar, energía o formas ondulando en onda continua.
+- Lo que no esté en la lista y no se movería en la realidad, se queda quieto.
+- No agregues elementos nuevos: nada de chispas, partículas, humo ni aros u ondas expandiéndose que no estén ya en la imagen.
 ```
 
 </details>
