@@ -403,7 +403,18 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/7298189791c3f4399828c9c3c7b9c330e466f20f/Preview/Neon_Duo.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Neon_Duo_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Neon_Duo_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "lineColon": false,
+      "font": "TallOutline",
+      "fontWeight": 2,
+      "scale": 1.1315,
+      "centerY": 0.5121,
+      "fontStretch": 1.3695,
+      "opacity": 0.6548,
+      "fadeBottom": true,
+      "color": "AutoLit"
+    }
   },
   {
     "name": "Light Tunnel",
