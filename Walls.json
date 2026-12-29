@@ -165,14 +165,11 @@
     "movingLayers": false,
     "depthDefault": {
       "style": "Stairs",
-      "font": "Cifralta",
-      "centerY": 0.38,
-      "color": "AutoLit",
-      "previousPlace": {
-        "scale": 1.6863,
-        "centerX": 0.5678,
-        "centerY": 0.3304
-      }
+      "font": "CifraltaDuo",
+      "scale": 1.1552,
+      "centerX": 0.6001,
+      "centerY": 0.4145,
+      "color": "AutoLit"
     }
   },
   {
@@ -209,9 +206,13 @@
     "downloadable": true,
     "depthDefault": {
       "lineColon": false,
-      "font": "Barlow",
+      "font": "Bai",
+      "spacing": 1.0,
       "scale": 0.9697,
-      "centerY": 0.2984
+      "centerY": 0.2722,
+      "fontStretch": 1.3366,
+      "showDate": true,
+      "fadeBottom": true
     }
   },
   {
