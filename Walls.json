@@ -35,30 +35,6 @@
     }
   },
   {
-    "name": "Dark Cub",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Cub.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Cub.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/23cc30c5efa5a20bddedf851f84abc0bdfb0b7ba/Depth/Dark_Cub_fg.webp",
-    "downloadable": true,
-    "depthDefault": {
-      "style": "Interlaced",
-      "interlaceGap": 0.269,
-      "digitHeights": [2.0, 2.0, 2.0, 2.0],
-      "digitFont": "CifraltaDuo",
-      "scale": 1.0086,
-      "centerY": 0.3312,
-      "color": "AutoLit",
-      "previousPlace": {
-        "scale": 1.2631,
-        "centerX": 0.5,
-        "centerY": 0.4303,
-        "fontStretch": 1.1859
-      }
-    }
-  },
-  {
     "name": "Crimson Drift",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crimson_Drift.jpeg",
@@ -459,13 +435,6 @@
     "downloadable": true
   },
   {
-    "name": "Forest Sprout",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Forest_Sprout.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Forest_Sprout.webp",
-    "downloadable": true
-  },
-  {
     "name": "Mirror Lake",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Mirror_Lake.jpg",
@@ -477,13 +446,6 @@
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Supercar.jpg",
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Red_Supercar.webp",
-    "downloadable": true
-  },
-  {
-    "name": "Blue Lotus",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Blue_Lotus.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Blue_Lotus.webp",
     "downloadable": true
   },
   {
