@@ -424,13 +424,6 @@
     }
   },
   {
-    "name": "Violet Smoke",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Smoke.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Smoke.webp",
-    "downloadable": true
-  },
-  {
     "name": "Neon Rain",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Rain.jpg",
@@ -514,6 +507,13 @@
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Blue_Tower.jpg",
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Blue_Tower.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Violet Smoke",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Smoke.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Smoke.webp",
     "downloadable": true
   },
   {
