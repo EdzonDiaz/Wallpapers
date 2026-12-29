@@ -444,8 +444,10 @@
   {
     "name": "Red Supercar",
     "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Supercar.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Red_Supercar.webp",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Supercar.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Red_Supercar.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Red_Supercar_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Red_Supercar_fg.webp",
     "downloadable": true
   },
   {
