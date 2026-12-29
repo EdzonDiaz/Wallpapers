@@ -10,10 +10,12 @@
         "downloadable": true,
         "depthDefault": {
             "lineColon": false,
-            "centerY": 0.2016,
-            "opacity": 0.6796,
+            "spacing": 0.2665,
+            "centerY": 0.1924,
+            "fontStretch": 1.167,
+            "opacity": 0.7024,
             "fadeBottom": true,
-            "color": "DuoTones"
+            "color": "DuoTonesInverted"
         }
     },
     {
@@ -41,13 +43,14 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/23cc30c5efa5a20bddedf851f84abc0bdfb0b7ba/Depth/Dark_Cub_fg.webp",
         "downloadable": true,
         "depthDefault": {
-            "style": "BigHour",
-            "bigHourMinutesStacked": true,
-            "font": "Bai",
-            "scale": 1.2631,
-            "centerY": 0.2953,
-            "fontStretch": 1.3177,
-            "color": "AutoLit"
+            "style": "Interlaced",
+            "interlaceGap": 0.269,
+            "digitHeights": [2.0, 2.0, 2.0, 2.0],
+            "digitFont": "CifraltaDuo",
+            "scale": 1.0086,
+            "centerY": 0.3312,
+            "color": "AutoLit",
+            "previousPlace": {"scale": 1.2631, "centerX": 0.5, "centerY": 0.4303, "fontStretch": 1.1859}
         }
     },
     {
@@ -80,10 +83,12 @@
         "depthDefault": {
             "style": "Sides",
             "sidesTall": true,
-            "digitHeights": [2.6853, 2.6853, 2.6853, 2.6853],
+            "sidesGap": 0.3707,
+            "digitHeights": [2.1728, 2.1728, 2.1728, 2.1728],
             "digitWeight": 2,
+            "digitFont": "CifraltaAlba",
             "scale": 0.9363,
-            "centerY": 0.3122,
+            "centerY": 0.3281,
             "fadeBottom": true,
             "color": "DuoNeutral",
             "previousPlace": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.1764}
@@ -119,11 +124,11 @@
         "downloadable": true,
         "depthDefault": {
             "style": "Interlaced",
-            "interlaceGap": 0.7903,
-            "digitHeights": [1.5833, 1.5833, 1.5833, 1.5833],
-            "digitFont": "CifraltaAlba",
+            "interlaceGap": 0.6204,
+            "digitHeights": [2.0, 2.0, 2.0, 2.0],
+            "digitFont": "CifraltaRally",
             "scale": 1.052,
-            "centerY": 0.5527,
+            "centerY": 0.5628,
             "color": "DuoSides",
             "previousPlace": {"scale": 1.0328, "centerX": 0.5, "centerY": 0.2043}
         }
@@ -219,7 +224,6 @@
             "font": "Barlow",
             "centerY": 0.3502,
             "showDate": true,
-            "fadeBottom": true,
             "color": "DuoTonesInverted"
         }
     },
@@ -284,7 +288,13 @@
         "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/04b510e812e3c25c9436fc3a792b95da6c185a47/Preview/Black_Moon.webp",
         "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_bg.jpg",
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_fg.webp",
-        "downloadable": true
+        "downloadable": true,
+        "depthDefault": {
+            "font": "CifraltaAlba",
+            "scale": 1.3289,
+            "centerY": 0.4942,
+            "color": "#9CA7C3"
+        }
     },
     {
         "name": "Silver Tide",
