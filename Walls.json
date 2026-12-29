@@ -1,478 +1,511 @@
 [
-    {
-        "name": "Dark Allure",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Allure.jpeg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Allure.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Dark_Allure.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "lineColon": false,
-            "spacing": 0.2665,
-            "centerY": 0.1924,
-            "fontStretch": 1.167,
-            "opacity": 0.7024,
-            "fadeBottom": true,
-            "color": "DuoTonesInverted"
-        }
-    },
-    {
-        "name": "Silent Woods",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silent_Woods.jpeg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Silent_Woods.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Woods_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Woods_fg.webp",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Stacked",
-            "scale": 1.5615,
-            "centerY": 0.4461,
-            "showDate": true,
-            "fadeBottom": true
-        }
-    },
-    {
-        "name": "Dark Cub",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Cub.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Cub.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/23cc30c5efa5a20bddedf851f84abc0bdfb0b7ba/Depth/Dark_Cub_fg.webp",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Interlaced",
-            "interlaceGap": 0.269,
-            "digitHeights": [2.0, 2.0, 2.0, 2.0],
-            "digitFont": "CifraltaDuo",
-            "scale": 1.0086,
-            "centerY": 0.3312,
-            "color": "AutoLit",
-            "previousPlace": {"scale": 1.2631, "centerX": 0.5, "centerY": 0.4303, "fontStretch": 1.1859}
-        }
-    },
-    {
-        "name": "Crimson Drift",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crimson_Drift.jpeg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Crimson_Drift.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_fg.webp",
-        "downloadable": true,
-        "movingLayers": false,
-        "depthDefault": {
-            "style": "Silhouette",
-            "digitHeights": [2.6972, 2.2082, 1.7282, 1.8782],
-            "scale": 1.3072,
-            "centerY": 0.4065,
-            "showDate": true,
-            "color": "AutoLit",
-            "previousPlace": {"scale": 1.0914, "centerX": 0.5, "centerY": 0.3619}
-        }
-    },
-    {
-        "name": "Silver Apex",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silver_Apex.jpeg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Silver_Apex.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silver_Apex_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/eda527e6876cfeb4e4cd2d9dbd0091e5c37bce0c/Depth/Silver_Apex_fg.webp",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Sides",
-            "sidesTall": true,
-            "sidesGap": 0.3707,
-            "digitHeights": [2.1728, 2.1728, 2.1728, 2.1728],
-            "digitWeight": 2,
-            "digitFont": "CifraltaAlba",
-            "scale": 0.9363,
-            "centerY": 0.3281,
-            "fadeBottom": true,
-            "color": "DuoNeutral",
-            "previousPlace": {"scale": 1.0467, "centerX": 0.5, "centerY": 0.1764}
-        }
-    },
-    {
-        "name": "Eclipse Wolf",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Wolf.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Eclipse_Wolf.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/de89c7757d124e0042d6a6a414f037c495c082ed/Live/Eclipse_Wolf.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Silhouette",
-            "digitHeights": [4.863, 1.5, 1.5, 4.863],
-            "scale": 1.1815,
-            "centerY": 0.4019,
-            "showDate": true,
-            "color": "AutoLit",
-            "previousPlace": {"scale": 1.45, "centerX": 0.6993, "centerY": 0.2675}
-        }
-    },
-    {
-        "name": "Eclipse Deer",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Deer.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Eclipse_Deer.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/baf05f3a3a0eb734d361e6a3a5003109f9566292/Depth/Eclipse_Deer_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/de89c7757d124e0042d6a6a414f037c495c082ed/Live/Eclipse_Deer.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Interlaced",
-            "interlaceGap": 0.6204,
-            "digitHeights": [2.0, 2.0, 2.0, 2.0],
-            "digitFont": "CifraltaRally",
-            "scale": 1.052,
-            "centerY": 0.5628,
-            "color": "DuoSides",
-            "previousPlace": {"scale": 1.0328, "centerX": 0.5, "centerY": 0.2043}
-        }
-    },
-    {
-        "name": "F8 Crimson",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/5999990f098583102010a7957c71c19f909222d5/F8_Crimson.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/F8_Crimson.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/d457119b38e7a31377610bfa3be3d1d0644dcc2c/Depth/F8_Crimson_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/545a7cf5c7eebf318e38e4d6c00e32282c3de1f4/Depth/F8_Crimson_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/F8_Crimson.mp4",
-        "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bd496a4b594806fabaca5e4e1440b5647bc86204/Variants/F8_Crimson_Variant.jpeg",
-        "downloadable": true,
-        "movingLayers": false,
-        "depthDefault": {
-            "style": "Stacked",
-            "font": "Cyber",
-            "spacing": -0.1169,
-            "scale": 1.2943,
-            "centerX": 0.675,
-            "centerY": 0.3285,
-            "fadeBottom": true,
-            "color": "DuoTonesInverted"
-        }
-    },
-    {
-        "name": "720S Amber",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/5999990f098583102010a7957c71c19f909222d5/720S_Amber.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/720S_Amber.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/720S_Amber_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/720S_Amber_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/720S_Amber.mp4",
-        "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bd496a4b594806fabaca5e4e1440b5647bc86204/Variants/720S_Amber_Variant.jpeg",
-        "downloadable": true,
-        "movingLayers": false,
-        "depthDefault": {
-            "style": "Stairs",
-            "font": "Cifralta",
-            "centerY": 0.38,
-            "color": "AutoLit",
-            "previousPlace": {"scale": 1.6863, "centerX": 0.5678, "centerY": 0.3304}
-        }
-    },
-    {
-        "name": "Susanoo Void",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/dca4fda71d58fa1fd43157dfc08c014187832eaf/Susanoo_Void.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Susanoo_Void.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Susanoo_Void_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Susanoo_Void_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Susanoo_Void.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Silhouette",
-            "digitHeights": [2.006, 1.56, 1.5, 1.986],
-            "scale": 1.2155,
-            "centerY": 0.2627,
-            "showDate": true,
-            "color": "DuoTones",
-            "previousPlace": {"scale": 1.45, "centerX": 0.5, "centerY": 0.2498}
-        }
-    },
-    {
-        "name": "Kurama Glow",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/dca4fda71d58fa1fd43157dfc08c014187832eaf/Kurama_Glow.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Kurama_Glow.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/dca4fda71d58fa1fd43157dfc08c014187832eaf/Depth/Kurama_Glow_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/61f58fc2d5ecd54f82a893d3359978942e712c3c/Depth/Kurama_Glow_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Kurama_Glow.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "lineColon": false,
-            "font": "Barlow",
-            "scale": 0.9697,
-            "centerY": 0.2984
-        }
-    },
-    {
-        "name": "Desert Oasis",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Desert_Oasis.jpeg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Desert_Oasis.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/7b391ba23865eb294f3353fad7a06dd9fb0b2840/Depth/Desert_Oasis_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/7b391ba23865eb294f3353fad7a06dd9fb0b2840/Depth/Desert_Oasis_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Desert_Oasis.mp4",
-        "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpeg",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Stacked",
-            "font": "Barlow",
-            "centerY": 0.3502,
-            "showDate": true,
-            "color": "DuoTonesInverted"
-        }
-    },
-    {
-        "name": "Mount Paozu",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Mount_Paozu.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Mount_Paozu.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Mount_Paozu_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Mount_Paozu_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Mount_Paozu.mp4",
-        "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Mount_Paozu_Variant.jpg",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "BigHour",
-            "bigHourMinutesBottom": true,
-            "font": "Mochiy",
-            "scale": 1.1754,
-            "centerY": 0.2312,
-            "showDate": true,
-            "opacity": 0.694,
-            "fadeBottom": true
-        }
-    },
-    {
-        "name": "Sage Jade",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Sage_Jade.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Sage_Jade.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/3c178f3b5fbe5bc72da43e93595ff963d444f440/Depth/Sage_Jade_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/a8c5011c606710fcd20f205157649eb847590471/Depth/Sage_Jade_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Sage_Jade.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "font": "Moirai",
-            "spacing": 0.45,
-            "scale": 0.9429,
-            "centerY": 0.2207,
-            "color": "DuoTones"
-        }
-    },
-    {
-        "name": "Reyna Violet",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Reyna_Violet.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Reyna_Violet.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_fg.webp",
-        "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Reyna_Violet.mp4",
-        "downloadable": true,
-        "depthDefault": {
-            "font": "Gothic",
-            "scale": 1.2963,
-            "centerY": 0.2524,
-            "color": "DuoTones"
-        }
-    },
-    {
-        "name": "Black Moon",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Black_Moon.jpeg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/04b510e812e3c25c9436fc3a792b95da6c185a47/Preview/Black_Moon.webp",
-        "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_bg.jpg",
-        "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_fg.webp",
-        "downloadable": true,
-        "depthDefault": {
-            "style": "Interlaced",
-            "interlaceGap": 0.15,
-            "digitHeights": [1.833, 1.833, 1.833, 1.833],
-            "scale": 1.2917,
-            "centerY": 0.523,
-            "showDate": true,
-            "color": "#9CA7C3",
-            "previousPlace": {"scale": 1.0442, "centerX": 0.5, "centerY": 0.3293}
-        }
-    },
-    {
-        "name": "Silver Tide",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silver_Tide.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Silver_Tide.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Violet Fade",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Fade.png",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Fade.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Teal Fade",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Teal_Fade.png",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Teal_Fade.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Teal Orb",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Teal_Orb.png",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Teal_Orb.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Amber Orb",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Amber_Orb.png",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Amber_Orb.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Material Day",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Material_Day.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Material_Day.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Material Night",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Material_Night.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Material_Night.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Neon Angles",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Angles.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Angles.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Neon Frames",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Frames.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Frames.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Neon Duo",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Duo.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Duo.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Light Tunnel",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Light_Tunnel.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Light_Tunnel.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Violet Smoke",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Smoke.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Smoke.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Neon Rain",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Rain.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Rain.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Glass Bulbs",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Glass_Bulbs.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Glass_Bulbs.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Crystal Sphere",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crystal_Sphere.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Crystal_Sphere.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Deep Forest",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Deep_Forest.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Deep_Forest.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Forest Sprout",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Forest_Sprout.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Forest_Sprout.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Mirror Lake",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Mirror_Lake.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Mirror_Lake.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Red Supercar",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Supercar.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Red_Supercar.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Blue Lotus",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Blue_Lotus.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Blue_Lotus.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Autumn Leaf",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Autumn_Leaf.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Autumn_Leaf.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Red Edge",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Edge.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Red_Edge.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Blue Tower",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Blue_Tower.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Blue_Tower.webp",
-        "downloadable": true
-    },
-    {
-        "name": "City Traffic",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/City_Traffic.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/City_Traffic.webp",
-        "downloadable": true
-    },
-    {
-        "name": "Violet Silence",
-        "author": "",
-        "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Silence.jpg",
-        "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Silence.webp",
-        "downloadable": true
+  {
+    "name": "Dark Allure",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Allure.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Allure.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Dark_Allure.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "lineColon": false,
+      "spacing": 0.2665,
+      "centerY": 0.1924,
+      "fontStretch": 1.167,
+      "opacity": 0.7024,
+      "fadeBottom": true,
+      "color": "DuoTonesInverted"
     }
+  },
+  {
+    "name": "Silent Woods",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silent_Woods.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Silent_Woods.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Woods_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Woods_fg.webp",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Stacked",
+      "scale": 1.5615,
+      "centerY": 0.4461,
+      "showDate": true,
+      "fadeBottom": true
+    }
+  },
+  {
+    "name": "Dark Cub",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Dark_Cub.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Dark_Cub.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Cub_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/23cc30c5efa5a20bddedf851f84abc0bdfb0b7ba/Depth/Dark_Cub_fg.webp",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Interlaced",
+      "interlaceGap": 0.269,
+      "digitHeights": [2.0, 2.0, 2.0, 2.0],
+      "digitFont": "CifraltaDuo",
+      "scale": 1.0086,
+      "centerY": 0.3312,
+      "color": "AutoLit",
+      "previousPlace": {
+        "scale": 1.2631,
+        "centerX": 0.5,
+        "centerY": 0.4303,
+        "fontStretch": 1.1859
+      }
+    }
+  },
+  {
+    "name": "Crimson Drift",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crimson_Drift.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Crimson_Drift.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crimson_Drift_fg.webp",
+    "downloadable": true,
+    "movingLayers": false,
+    "depthDefault": {
+      "style": "Silhouette",
+      "digitHeights": [2.6972, 2.2082, 1.7282, 1.8782],
+      "scale": 1.3072,
+      "centerY": 0.4065,
+      "showDate": true,
+      "color": "AutoLit",
+      "previousPlace": {
+        "scale": 1.0914,
+        "centerX": 0.5,
+        "centerY": 0.3619
+      }
+    }
+  },
+  {
+    "name": "Silver Apex",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silver_Apex.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Silver_Apex.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silver_Apex_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/eda527e6876cfeb4e4cd2d9dbd0091e5c37bce0c/Depth/Silver_Apex_fg.webp",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Sides",
+      "sidesTall": true,
+      "sidesGap": 0.3707,
+      "digitHeights": [2.1728, 2.1728, 2.1728, 2.1728],
+      "digitWeight": 2,
+      "digitFont": "CifraltaAlba",
+      "scale": 0.9363,
+      "centerY": 0.3281,
+      "fadeBottom": true,
+      "color": "DuoNeutral",
+      "previousPlace": {
+        "scale": 1.0467,
+        "centerX": 0.5,
+        "centerY": 0.1764
+      }
+    }
+  },
+  {
+    "name": "Eclipse Wolf",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Wolf.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Eclipse_Wolf.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/de89c7757d124e0042d6a6a414f037c495c082ed/Live/Eclipse_Wolf.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Silhouette",
+      "digitHeights": [4.863, 1.5, 1.5, 4.863],
+      "scale": 1.1815,
+      "centerY": 0.4019,
+      "showDate": true,
+      "color": "AutoLit",
+      "previousPlace": {
+        "scale": 1.45,
+        "centerX": 0.6993,
+        "centerY": 0.2675
+      }
+    }
+  },
+  {
+    "name": "Eclipse Deer",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Deer.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Eclipse_Deer.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/baf05f3a3a0eb734d361e6a3a5003109f9566292/Depth/Eclipse_Deer_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/de89c7757d124e0042d6a6a414f037c495c082ed/Live/Eclipse_Deer.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Interlaced",
+      "interlaceGap": 0.6204,
+      "digitHeights": [2.0, 2.0, 2.0, 2.0],
+      "digitFont": "CifraltaRally",
+      "scale": 1.052,
+      "centerY": 0.5628,
+      "color": "DuoSides",
+      "previousPlace": {
+        "scale": 1.0328,
+        "centerX": 0.5,
+        "centerY": 0.2043
+      }
+    }
+  },
+  {
+    "name": "F8 Crimson",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/5999990f098583102010a7957c71c19f909222d5/F8_Crimson.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/F8_Crimson.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/d457119b38e7a31377610bfa3be3d1d0644dcc2c/Depth/F8_Crimson_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/545a7cf5c7eebf318e38e4d6c00e32282c3de1f4/Depth/F8_Crimson_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/F8_Crimson.mp4",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bd496a4b594806fabaca5e4e1440b5647bc86204/Variants/F8_Crimson_Variant.jpeg",
+    "downloadable": true,
+    "movingLayers": false,
+    "depthDefault": {
+      "style": "Stacked",
+      "font": "Cyber",
+      "spacing": -0.1169,
+      "scale": 1.2943,
+      "centerX": 0.675,
+      "centerY": 0.3285,
+      "fadeBottom": true,
+      "color": "DuoTonesInverted"
+    }
+  },
+  {
+    "name": "720S Amber",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/5999990f098583102010a7957c71c19f909222d5/720S_Amber.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/720S_Amber.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/720S_Amber_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/720S_Amber_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/720S_Amber.mp4",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bd496a4b594806fabaca5e4e1440b5647bc86204/Variants/720S_Amber_Variant.jpeg",
+    "downloadable": true,
+    "movingLayers": false,
+    "depthDefault": {
+      "style": "Stairs",
+      "font": "Cifralta",
+      "centerY": 0.38,
+      "color": "AutoLit",
+      "previousPlace": {
+        "scale": 1.6863,
+        "centerX": 0.5678,
+        "centerY": 0.3304
+      }
+    }
+  },
+  {
+    "name": "Susanoo Void",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/dca4fda71d58fa1fd43157dfc08c014187832eaf/Susanoo_Void.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Susanoo_Void.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Susanoo_Void_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Susanoo_Void_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Susanoo_Void.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Silhouette",
+      "digitHeights": [2.006, 1.56, 1.5, 1.986],
+      "scale": 1.2155,
+      "centerY": 0.2627,
+      "showDate": true,
+      "color": "DuoTones",
+      "previousPlace": {
+        "scale": 1.45,
+        "centerX": 0.5,
+        "centerY": 0.2498
+      }
+    }
+  },
+  {
+    "name": "Kurama Glow",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/dca4fda71d58fa1fd43157dfc08c014187832eaf/Kurama_Glow.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Kurama_Glow.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/dca4fda71d58fa1fd43157dfc08c014187832eaf/Depth/Kurama_Glow_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/61f58fc2d5ecd54f82a893d3359978942e712c3c/Depth/Kurama_Glow_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Kurama_Glow.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "lineColon": false,
+      "font": "Barlow",
+      "scale": 0.9697,
+      "centerY": 0.2984
+    }
+  },
+  {
+    "name": "Desert Oasis",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Desert_Oasis.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Desert_Oasis.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/7b391ba23865eb294f3353fad7a06dd9fb0b2840/Depth/Desert_Oasis_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/7b391ba23865eb294f3353fad7a06dd9fb0b2840/Depth/Desert_Oasis_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Desert_Oasis.mp4",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Desert_Oasis_Variant.jpeg",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Stacked",
+      "font": "Barlow",
+      "centerY": 0.3502,
+      "showDate": true,
+      "color": "DuoTonesInverted"
+    }
+  },
+  {
+    "name": "Mount Paozu",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Mount_Paozu.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Mount_Paozu.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Mount_Paozu_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Mount_Paozu_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Mount_Paozu.mp4",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Mount_Paozu_Variant.jpg",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "BigHour",
+      "bigHourMinutesBottom": true,
+      "font": "Mochiy",
+      "scale": 1.1754,
+      "centerY": 0.2312,
+      "showDate": true,
+      "opacity": 0.694,
+      "fadeBottom": true
+    }
+  },
+  {
+    "name": "Sage Jade",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Sage_Jade.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Sage_Jade.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/3c178f3b5fbe5bc72da43e93595ff963d444f440/Depth/Sage_Jade_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/a8c5011c606710fcd20f205157649eb847590471/Depth/Sage_Jade_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Sage_Jade.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "font": "Moirai",
+      "spacing": 0.45,
+      "scale": 0.9429,
+      "centerY": 0.2207,
+      "color": "DuoTones"
+    }
+  },
+  {
+    "name": "Reyna Violet",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Reyna_Violet.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Reyna_Violet.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Reyna_Violet.mp4",
+    "downloadable": true,
+    "depthDefault": {
+      "font": "Gothic",
+      "scale": 1.2963,
+      "centerY": 0.2524,
+      "color": "DuoTones"
+    }
+  },
+  {
+    "name": "Black Moon",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Black_Moon.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/04b510e812e3c25c9436fc3a792b95da6c185a47/Preview/Black_Moon.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_fg.webp",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Interlaced",
+      "interlaceGap": 0.15,
+      "digitHeights": [1.833, 1.833, 1.833, 1.833],
+      "scale": 1.2917,
+      "centerY": 0.523,
+      "showDate": true,
+      "color": "#9CA7C3",
+      "previousPlace": {
+        "scale": 1.0442,
+        "centerX": 0.5,
+        "centerY": 0.3293
+      }
+    }
+  },
+  {
+    "name": "Silver Tide",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silver_Tide.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Silver_Tide.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Violet Fade",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Fade.png",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Fade.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Teal Fade",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Teal_Fade.png",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Teal_Fade.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Teal Orb",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Teal_Orb.png",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Teal_Orb.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Amber Orb",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Amber_Orb.png",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Amber_Orb.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Material Day",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Material_Day.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Material_Day.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Material Night",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Material_Night.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Material_Night.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Neon Angles",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Angles.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Angles.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Neon Frames",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Frames.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Frames.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Neon Duo",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Duo.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Duo.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Light Tunnel",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Light_Tunnel.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Light_Tunnel.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Violet Smoke",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Smoke.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Smoke.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Neon Rain",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Neon_Rain.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Neon_Rain.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Glass Bulbs",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Glass_Bulbs.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Glass_Bulbs.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Crystal Sphere",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crystal_Sphere.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Crystal_Sphere.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Deep Forest",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Deep_Forest.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Deep_Forest.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Forest Sprout",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Forest_Sprout.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Forest_Sprout.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Mirror Lake",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Mirror_Lake.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Mirror_Lake.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Red Supercar",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Supercar.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Red_Supercar.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Blue Lotus",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Blue_Lotus.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Blue_Lotus.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Autumn Leaf",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Autumn_Leaf.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Autumn_Leaf.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Red Edge",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Red_Edge.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Red_Edge.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Blue Tower",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Blue_Tower.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Blue_Tower.webp",
+    "downloadable": true
+  },
+  {
+    "name": "City Traffic",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/City_Traffic.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/City_Traffic.webp",
+    "downloadable": true
+  },
+  {
+    "name": "Violet Silence",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Violet_Silence.jpg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Violet_Silence.webp",
+    "downloadable": true
+  }
 ]
