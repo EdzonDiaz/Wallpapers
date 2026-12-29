@@ -6,6 +6,7 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Deep_Tide.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Deep_Tide_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/13d74b100d36a26e0b825933d90a3f629be7b394/Depth/Deep_Tide_fg.webp",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Deep_Tide_Variant.jpeg",
     "downloadable": true,
     "depthDefault": {
       "style": "Stacked",
