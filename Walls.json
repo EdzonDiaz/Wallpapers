@@ -8,18 +8,13 @@
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Golden_Blade_fg.webp",
     "downloadable": true,
     "depthDefault": {
-      "style": "Interlaced",
-      "interlaceGap": 1.0,
-      "digitHeights": [1.9022, 1.9022, 1.9022, 1.9022],
-      "scale": 1.0461,
-      "centerY": 0.5844,
+      "style": "Column",
+      "scale": 1.122,
+      "centerX": 0.8355,
+      "centerY": 0.4538,
+      "showDate": true,
       "fadeBottom": true,
-      "color": "AutoLit",
-      "previousPlace": {
-        "scale": 1.122,
-        "centerX": 0.5,
-        "centerY": 0.2036
-      }
+      "color": "AutoLit"
     }
   },
   {
