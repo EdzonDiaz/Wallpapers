@@ -290,10 +290,14 @@
         "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Black_Moon_fg.webp",
         "downloadable": true,
         "depthDefault": {
-            "font": "CifraltaAlba",
-            "scale": 1.3289,
-            "centerY": 0.4942,
-            "color": "#9CA7C3"
+            "style": "Interlaced",
+            "interlaceGap": 0.15,
+            "digitHeights": [1.833, 1.833, 1.833, 1.833],
+            "scale": 1.2917,
+            "centerY": 0.523,
+            "showDate": true,
+            "color": "DuoTonesInverted",
+            "previousPlace": {"scale": 1.0442, "centerX": 0.5, "centerY": 0.3293}
         }
     },
     {
