@@ -1,5 +1,14 @@
 [
   {
+    "name": "Lilac Stack",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Lilac_Stack.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Lilac_Stack.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Lilac_Stack_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Lilac_Stack_fg.webp",
+    "downloadable": true
+  },
+  {
     "name": "Golden Blade",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Golden_Blade.jpeg",
