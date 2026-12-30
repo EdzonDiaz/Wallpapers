@@ -9,8 +9,9 @@
     "downloadable": true,
     "movingLayers": false,
     "depthDefault": {
+      "spacing": 0.4662,
       "scale": 1.1165,
-      "centerY": 0.5072,
+      "centerY": 0.5093,
       "fontStretch": 2.3243,
       "fadeBottom": true,
       "color": "#FFFFFF"
