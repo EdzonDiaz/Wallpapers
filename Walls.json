@@ -25,6 +25,7 @@
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Dark_Allure_fg.webp",
     "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Dark_Allure.mp4",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Dark_Allure_Variant.jpeg",
     "downloadable": true,
     "depthDefault": {
       "lineColon": false,
