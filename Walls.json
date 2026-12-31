@@ -6,7 +6,14 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Silent_Pagoda.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Pagoda_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Pagoda_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Stacked",
+      "font": "Mochiy",
+      "scale": 1.2368,
+      "centerY": 0.318,
+      "color": "DuoDominant"
+    }
   },
   {
     "name": "Golden Blade",
