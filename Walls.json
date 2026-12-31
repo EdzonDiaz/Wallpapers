@@ -6,7 +6,15 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Glass_King.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Glass_King_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Glass_King_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "lineColon": false,
+      "scale": 1.6505,
+      "centerY": 0.4097,
+      "showDate": true,
+      "opacity": 0.7578,
+      "fadeBottom": true
+    }
   },
   {
     "name": "Silent Pagoda",
