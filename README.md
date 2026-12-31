@@ -11,7 +11,7 @@ Con soporte nativo para **Parallax**, **Depth (2 capas)** y **Live Wallpapers**.
 | :--- | :--- | :--- |
 | **Wallpaper normal** | Raíz (`/Nombre.jpg`) | Limpia espacios, genera `Preview/Nombre.webp` y actualiza `Walls.json`. |
 | **Depth** (2 capas) | `Depth/Nombre_bg.jpeg` + `Depth/Nombre_fg.png` | Compone `/Nombre.jpg` si falta y enlaza en `Walls.json`. |
-| **Live** (video) | `Live/Nombre.mp4` | Se sube con el loop ya listo; el script **no lo modifica**, solo lo enlaza en `Walls.json`. |
+| **Live** (video) | `Live/Nombre.mp4` | Se sube con el loop ya listo. Si tiene audio, se lo quita sin recomprimir; la imagen no cambia. Lo enlaza en `Walls.json`. |
 | **Variante** | `Variants/Nombre_Variant.jpg` | No la modifica ni la lista como fondo propio; la enlaza como `variantUrl` en la entrada de `/Nombre.jpg`. |
 
 > **Importante:** el nombre base (`Nombre`) debe coincidir exactamente entre la raíz, `Depth/`, `Live/` y `Variants/`.
@@ -139,7 +139,7 @@ En los videos de `Live/` solo avisa: mira el primer fotograma y no los modifica.
 <details>
 <summary><strong>Live Wallpapers (Google Flow)</strong></summary>
 
-Configuración: relación **`9:16`**, el modelo **Omni Flash** más reciente, **`720p - 8s`**. Sirve para cualquier fondo: se pega tal cual, con la imagen adjunta. El formato y la duración se eligen en los controles de Flow. El video sale con audio; se quita al comprimirlo (`-an`):
+Configuración: relación **`9:16`**, el modelo **Omni Flash** más reciente, **`720p - 8s`**. Sirve para cualquier fondo: se pega tal cual, con la imagen adjunta. El formato y la duración se eligen en los controles de Flow. El video sale con audio; la automatización lo quita sola al subirlo. Si además pesa mucho, se comprime antes:
 
 ```bash
 ffmpeg -i original.mp4 -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart Nombre.mp4

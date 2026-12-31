@@ -599,11 +599,45 @@ def sync_depth_layers(repo_root: Path, depth_dir: Path) -> tuple[dict[str, tuple
     return pairs, converted, composed_count
 
 
+def strip_live_audio(live_dir: Path) -> int:
+    """
+    Quita el audio a los videos de `Live/`: el fondo nunca suena y solo pesa. La imagen se copia tal cual, sin
+    recomprimir. Sin `ffmpeg` y `ffprobe` (al probar en local) no hace nada.
+    """
+    if not live_dir.is_dir() or not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        return 0
+
+    stripped = 0
+    for item in sorted(live_dir.iterdir(), key=lambda p: p.name):
+        if not item.is_file() or item.name.startswith(".") or item.suffix.lower() not in VIDEO_EXTENSIONS:
+            continue
+        output = item.with_name(f".{item.stem}.sin_audio{item.suffix}")
+        try:
+            audio = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", str(item)],
+                capture_output=True, text=True, check=True,
+            ).stdout.strip()
+            if not audio:
+                continue
+            command = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(item), "-map", "0:V", "-c", "copy"]
+            if item.suffix.lower() != ".webm":
+                command += ["-movflags", "+faststart"]
+            subprocess.run([*command, str(output)], capture_output=True, text=True, check=True)
+            output.replace(item)
+            stripped += 1
+            annotate("notice", f"Audio quitado: {live_dir.name}/{item.name}")
+        except (OSError, subprocess.CalledProcessError) as error:
+            warn(f"Live: no se pudo quitar el audio de '{item.name}' ({error}). Se publica como está.")
+        finally:
+            output.unlink(missing_ok=True)
+    return stripped
+
+
 def sync_live_videos(live_dir: Path, valid_stems: set[str]) -> dict[str, str]:
     """
     Escanea `Live/` y asocia cada `<Stem>.mp4` (o `.mov`/`.webm`) con su wallpaper raíz.
-    Solo lectura: los videos se suben ya preparados (loop listo) y el script NUNCA los
-    convierte, recodifica, renombra ni borra; solo los enlaza en `Walls.json`.
+    Solo lectura: los videos se suben ya preparados (loop listo); aquí no se cambian, solo
+    se enlazan en `Walls.json`. Lo único que se les quita, antes, es el audio ([strip_live_audio]).
     """
     if not live_dir.exists() or not live_dir.is_dir():
         return {}
@@ -714,6 +748,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
             removed_previews += 1
 
     # 2.5 Sync optional Live videos in Live/
+    stripped_audio = strip_live_audio(repo_root / LIVE_DIR_NAME)
     live_videos = sync_live_videos(repo_root / LIVE_DIR_NAME, {w.stem for w in wallpapers})
 
     # 2.6 Sync optional light/dark variants in Variants/
@@ -787,7 +822,7 @@ def sync(repo_root: Path, repo_slug: str, branch: str, force_previews: bool) -> 
         f"(new: {len(new_wallpapers)}, moved: {len(moved_files)}, renamed: {renamed_count}, "
         f"previews generated: {created_previews}, orphaned previews removed: {removed_previews}, "
         f"depth pairs: {len(depth_pairs)}, depth assets converted: {converted_depth}, "
-        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, variants: {len(variant_images)}, "
+        f"root wallpapers composed: {composed_depth}, live videos: {len(live_videos)}, audio removed: {stripped_audio}, variants: {len(variant_images)}, "
         f"pending warnings: {len(pending_warnings)})."
     )
     write_action_report()
