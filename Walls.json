@@ -1,5 +1,14 @@
 [
   {
+    "name": "Silent Pagoda",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Silent_Pagoda.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Silent_Pagoda.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Pagoda_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Silent_Pagoda_fg.webp",
+    "downloadable": true
+  },
+  {
     "name": "Golden Blade",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Golden_Blade.jpeg",
