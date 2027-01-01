@@ -243,28 +243,6 @@
     }
   },
   {
-    "name": "F8 Crimson",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/5999990f098583102010a7957c71c19f909222d5/F8_Crimson.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/F8_Crimson.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/d457119b38e7a31377610bfa3be3d1d0644dcc2c/Depth/F8_Crimson_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/545a7cf5c7eebf318e38e4d6c00e32282c3de1f4/Depth/F8_Crimson_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/F8_Crimson.mp4",
-    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bd496a4b594806fabaca5e4e1440b5647bc86204/Variants/F8_Crimson_Variant.jpeg",
-    "downloadable": true,
-    "movingLayers": false,
-    "depthDefault": {
-      "style": "Stacked",
-      "font": "Cyber",
-      "spacing": -0.1169,
-      "scale": 1.2943,
-      "centerX": 0.675,
-      "centerY": 0.3285,
-      "fadeBottom": true,
-      "color": "DuoTonesInverted"
-    }
-  },
-  {
     "name": "720S Amber",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/5999990f098583102010a7957c71c19f909222d5/720S_Amber.jpg",
@@ -348,21 +326,6 @@
       "showDate": true,
       "opacity": 0.694,
       "fadeBottom": true
-    }
-  },
-  {
-    "name": "Reyna Violet",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Reyna_Violet.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Reyna_Violet.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_fg.webp",
-    "downloadable": true,
-    "depthDefault": {
-      "font": "Gothic",
-      "scale": 1.2963,
-      "centerY": 0.2524,
-      "color": "DuoTones"
     }
   },
   {
