@@ -11,7 +11,11 @@
       "style": "Stairs",
       "centerY": 0.34,
       "color": "#C18DED",
-      "previousPlace": { "scale": 1.45, "centerX": 0.5, "centerY": 0.3373 }
+      "previousPlace": {
+        "scale": 1.45,
+        "centerX": 0.5,
+        "centerY": 0.3373
+      }
     }
   },
   {
