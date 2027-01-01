@@ -6,7 +6,13 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Purple_Haze.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Purple_Haze_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Purple_Haze_fg.webp",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Stairs",
+      "centerY": 0.34,
+      "color": "#C18DED",
+      "previousPlace": { "scale": 1.45, "centerX": 0.5, "centerY": 0.3373 }
+    }
   },
   {
     "name": "Glass King",
