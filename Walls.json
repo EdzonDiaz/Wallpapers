@@ -161,11 +161,11 @@
   {
     "name": "Eclipse Wolf",
     "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Wolf.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Eclipse_Wolf.webp",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Wolf.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Eclipse_Wolf.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Wolf_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/de89c7757d124e0042d6a6a414f037c495c082ed/Live/Eclipse_Wolf.mp4",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Eclipse_Wolf.mp4",
     "downloadable": true,
     "depthDefault": {
       "style": "Silhouette",
@@ -184,10 +184,10 @@
   {
     "name": "Eclipse Deer",
     "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Deer.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Eclipse_Deer.webp",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Eclipse_Deer.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Eclipse_Deer.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/baf05f3a3a0eb734d361e6a3a5003109f9566292/Depth/Eclipse_Deer_fg.webp",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Eclipse_Deer_fg.webp",
     "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/de89c7757d124e0042d6a6a414f037c495c082ed/Live/Eclipse_Deer.mp4",
     "downloadable": true,
     "depthDefault": {
