@@ -268,28 +268,6 @@
     }
   },
   {
-    "name": "Susanoo Void",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Susanoo_Void.jpeg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Preview/Susanoo_Void.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Depth/Susanoo_Void_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Depth/Susanoo_Void_fg.webp",
-    "downloadable": true,
-    "depthDefault": {
-      "style": "Silhouette",
-      "digitHeights": [2.006, 1.56, 1.5, 1.986],
-      "scale": 1.2155,
-      "centerY": 0.2627,
-      "showDate": true,
-      "color": "DuoTones",
-      "previousPlace": {
-        "scale": 1.45,
-        "centerX": 0.5,
-        "centerY": 0.2498
-      }
-    }
-  },
-  {
     "name": "Desert Oasis",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Desert_Oasis.jpeg",
@@ -326,6 +304,28 @@
       "showDate": true,
       "opacity": 0.694,
       "fadeBottom": true
+    }
+  },
+  {
+    "name": "Susanoo Void",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Susanoo_Void.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Preview/Susanoo_Void.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Depth/Susanoo_Void_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Depth/Susanoo_Void_fg.webp",
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Silhouette",
+      "digitHeights": [2.006, 1.56, 1.5, 1.986],
+      "scale": 1.2155,
+      "centerY": 0.2627,
+      "showDate": true,
+      "color": "DuoTones",
+      "previousPlace": {
+        "scale": 1.45,
+        "centerX": 0.5,
+        "centerY": 0.2498
+      }
     }
   },
   {
