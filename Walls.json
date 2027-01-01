@@ -2,10 +2,11 @@
   {
     "name": "Crystal Flow",
     "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crystal_Flow.jpeg",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/af960a7144fa300679aa40f67f7fe750a65e3c2d/Crystal_Flow.jpeg",
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Crystal_Flow.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/8906be5496f2567517135b69b938ed95f77b2a0e/Depth/Crystal_Flow_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/8906be5496f2567517135b69b938ed95f77b2a0e/Depth/Crystal_Flow_fg.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crystal_Flow_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crystal_Flow_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Crystal_Flow.mp4",
     "downloadable": true,
     "depthDefault": {
       "font": "Gothic",
