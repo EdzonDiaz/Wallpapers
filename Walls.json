@@ -1,5 +1,14 @@
 [
   {
+    "name": "Purple Haze",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Purple_Haze.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Purple_Haze.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Purple_Haze_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Purple_Haze_fg.webp",
+    "downloadable": true
+  },
+  {
     "name": "Glass King",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Glass_King.jpeg",
