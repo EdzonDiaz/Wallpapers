@@ -343,22 +343,6 @@
     }
   },
   {
-    "name": "Sage Jade",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Sage_Jade.jpg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Sage_Jade.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/3c178f3b5fbe5bc72da43e93595ff963d444f440/Depth/Sage_Jade_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/a8c5011c606710fcd20f205157649eb847590471/Depth/Sage_Jade_fg.webp",
-    "downloadable": true,
-    "depthDefault": {
-      "font": "Moirai",
-      "spacing": 0.45,
-      "scale": 0.9429,
-      "centerY": 0.2207,
-      "color": "DuoTones"
-    }
-  },
-  {
     "name": "Reyna Violet",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/ff4ab5c2c9d7fcf95d8ec775689d7df7278c277b/Reyna_Violet.jpg",
