@@ -1,5 +1,14 @@
 [
   {
+    "name": "Crystal Flow",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Crystal_Flow.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Crystal_Flow.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crystal_Flow_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Crystal_Flow_fg.webp",
+    "downloadable": true
+  },
+  {
     "name": "Purple Haze",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Purple_Haze.jpeg",
@@ -254,7 +263,7 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/720S_Amber.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/720S_Amber_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/720S_Amber_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/720S_Amber.mp4",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/720S_Amber.mp4",
     "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/bd496a4b594806fabaca5e4e1440b5647bc86204/Variants/720S_Amber_Variant.jpeg",
     "downloadable": true,
     "movingLayers": false,
@@ -279,7 +288,6 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Preview/Susanoo_Void.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Depth/Susanoo_Void_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/55d74589323debdb25e65570cd4d2a83158d3a6a/Depth/Susanoo_Void_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c96a865d2793de836d28f66ad218007e93d67f9/Live/Susanoo_Void.mp4",
     "downloadable": true,
     "depthDefault": {
       "style": "Silhouette",
@@ -341,7 +349,6 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Sage_Jade.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/3c178f3b5fbe5bc72da43e93595ff963d444f440/Depth/Sage_Jade_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/a8c5011c606710fcd20f205157649eb847590471/Depth/Sage_Jade_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Sage_Jade.mp4",
     "downloadable": true,
     "depthDefault": {
       "font": "Moirai",
@@ -358,7 +365,6 @@
     "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/959f74a2b9bc0182f159d493245135d19e934ac6/Preview/Reyna_Violet.webp",
     "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_bg.jpg",
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Reyna_Violet_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c37353be95a8386ab845e7f895bbc22dd7e7b6c/Live/Reyna_Violet.mp4",
     "downloadable": true,
     "depthDefault": {
       "font": "Gothic",
