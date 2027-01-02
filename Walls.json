@@ -8,7 +8,17 @@
     "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Sinister_Mist_fg.webp",
     "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Sinister_Mist.mp4",
     "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Sinister_Mist_Variant.jpeg",
-    "downloadable": true
+    "downloadable": true,
+    "depthDefault": {
+      "style": "Stairs",
+      "centerY": 0.34,
+      "color": "#C18DED",
+      "previousPlace": {
+        "scale": 1.45,
+        "centerX": 0.5,
+        "centerY": 0.3373
+      }
+    }
   },
   {
     "name": "Crystal Flow",
