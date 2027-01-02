@@ -1,5 +1,16 @@
 [
   {
+    "name": "Sinister Mist",
+    "author": "",
+    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Sinister_Mist.jpeg",
+    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Sinister_Mist.webp",
+    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Sinister_Mist_bg.jpg",
+    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Sinister_Mist_fg.webp",
+    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Live/Sinister_Mist.mp4",
+    "variantUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Variants/Sinister_Mist_Variant.jpeg",
+    "downloadable": true
+  },
+  {
     "name": "Crystal Flow",
     "author": "",
     "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/af960a7144fa300679aa40f67f7fe750a65e3c2d/Crystal_Flow.jpeg",
@@ -15,26 +26,6 @@
       "opacity": 0.8917,
       "fadeBottom": true,
       "color": "DuoTones"
-    }
-  },
-  {
-    "name": "Purple Haze",
-    "author": "",
-    "url": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Purple_Haze.jpeg",
-    "thumbnail": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Preview/Purple_Haze.webp",
-    "backgroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Purple_Haze_bg.jpg",
-    "foregroundUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/main/Depth/Purple_Haze_fg.webp",
-    "liveUrl": "https://raw.githubusercontent.com/EdzonDiaz/Wallpapers/2c96a865d2793de836d28f66ad218007e93d67f9/Live/Purple_Haze.mp4",
-    "downloadable": true,
-    "depthDefault": {
-      "style": "Stairs",
-      "centerY": 0.34,
-      "color": "#C18DED",
-      "previousPlace": {
-        "scale": 1.45,
-        "centerX": 0.5,
-        "centerY": 0.3373
-      }
     }
   },
   {
